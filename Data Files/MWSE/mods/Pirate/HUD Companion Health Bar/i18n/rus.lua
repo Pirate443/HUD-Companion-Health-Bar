@@ -1,4 +1,5 @@
 local this = {
+    ["toolTip.Label"] = "Рукопашный Бой",
     --mcm general
     ["mcm.modname"] = "Интерфейс здоровья компаньонов",
     ["mcm.version"] = "\nВерсия: ",

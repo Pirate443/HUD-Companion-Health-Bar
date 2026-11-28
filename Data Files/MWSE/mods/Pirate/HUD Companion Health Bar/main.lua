@@ -23,6 +23,13 @@ local menuCompanion
 --The table that will hold most of our information
 local companionHealthBars = {}
 
+local function getEquippedWeapon(companionRef)
+    return tes3.getEquippedItem({ 
+        actor = companionRef.mobile, 
+        objectType = tes3.objectType.weapon, 
+    })
+end
+
 local function calculateSizes()
     -- Ширина блока шкал (максимальная из видимых шкал)
     local BarWidth = 0
@@ -126,6 +133,7 @@ local function updateAllHealthBarValues()
 		local weapon = companionRef.mobile.readiedWeapon
 		local magic1 = companionRef.mobile.currentEnchantedItem
 		local magic2 = companionRef.mobile.currentSpell
+        local EquippedWeapon = getEquippedWeapon(companionRef)
         if weapon and weapon.object and weapon.object.enchantment then
             image1.contentPath = "Textures\\menu_icon_magic_mini.tga"
             image1.visible = true
@@ -143,6 +151,15 @@ local function updateAllHealthBarValues()
         elseif magic2 then
             image1.visible = false
             image2.contentPath = "Icons\\"..magic2.effects[1].object.bigIcon
+            image2.visible = true
+        elseif EquippedWeapon and EquippedWeapon.object and EquippedWeapon.object.enchantment then
+            image1.contentPath = "Textures\\menu_icon_magic_mini.tga"
+            image1.visible = true
+            image2.contentPath = "Icons\\"..EquippedWeapon.object.icon
+            image2.visible = true
+        elseif EquippedWeapon and EquippedWeapon.object then
+            image1.visible = false
+            image2.contentPath = "Icons\\"..EquippedWeapon.object.icon
             image2.visible = true
         else
             image1.visible = false
@@ -289,6 +306,7 @@ local function createNewHealthBars(companions)
 		local weapon = companionRef.mobile.readiedWeapon
 		local magic1 = companionRef.mobile.currentEnchantedItem
 		local magic2 = companionRef.mobile.currentSpell
+        local EquippedWeapon = getEquippedWeapon(companionRef)
         if weapon and weapon.object and weapon.object.enchantment then
             image1.contentPath = "Textures\\menu_icon_magic_mini.tga"
             image1.visible = true
@@ -306,6 +324,15 @@ local function createNewHealthBars(companions)
         elseif magic2 then
             image1.visible = false
             image2.contentPath = "Icons\\"..magic2.effects[1].object.bigIcon
+            image2.visible = true
+        elseif EquippedWeapon and EquippedWeapon.object and EquippedWeapon.object.enchantment then
+            image1.contentPath = "Textures\\menu_icon_magic_mini.tga"
+            image1.visible = true
+            image2.contentPath = "Icons\\"..EquippedWeapon.object.icon
+            image2.visible = true
+        elseif EquippedWeapon and EquippedWeapon.object then
+            image1.visible = false
+            image2.contentPath = "Icons\\"..EquippedWeapon.object.icon
             image2.visible = true
         else
             image1.visible = false
@@ -729,6 +756,7 @@ if not companionHealthBars.healthBars then return end
 		local weapon = companionRef.mobile.readiedWeapon
 		local magic1 = companionRef.mobile.currentEnchantedItem
 		local magic2 = companionRef.mobile.currentSpell
+        local EquippedWeapon = getEquippedWeapon(companionRef)
         if weapon and weapon.object then
             image:register(tes3.uiEvent.help, function()
                 tes3ui.createTooltipMenu({ item = weapon.object, itemData = weapon.itemData})
@@ -741,9 +769,26 @@ if not companionHealthBars.healthBars then return end
             image:register(tes3.uiEvent.help, function()
                 tes3ui.createTooltipMenu({ spell = magic2 })
             end)
+        elseif EquippedWeapon and EquippedWeapon.object then
+            image:register(tes3.uiEvent.help, function()
+                tes3ui.createTooltipMenu({ item = EquippedWeapon.object, itemData = EquippedWeapon.itemData})
+            end)
         else
-		--рукопашка
-
+            -- рукопашный бой
+            image:register(tes3.uiEvent.help, function()
+                local toolTip = tes3ui.createTooltipMenu()
+                local toolTipBlock = toolTip:createRect()
+                toolTipBlock.autoHeight = true
+                toolTipBlock.autoWidth = true
+                toolTipBlock.flowDirection = "left_to_right"
+                local image = toolTipBlock:createImage({path = "Icons\\k\\Stealth_HandToHand.tga"})
+                image.scaleMode = true
+                image.width = 32
+                image.height = 32
+                local Label = toolTipBlock:createLabel{ text = i18n("toolTip.Label") }
+                Label.absolutePosAlignY = 0.5
+                Label.borderLeft = 8
+            end)
         end
     end
 end

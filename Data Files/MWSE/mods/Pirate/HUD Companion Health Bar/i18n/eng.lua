@@ -1,4 +1,5 @@
 local this = {
+    ["toolTip.Label"] = "Hand-to-hand",
     --mcm general
     ["mcm.modname"] = "HUD Companion Health Bar",
     ["mcm.version"] = "\nVersion: ",
