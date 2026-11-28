@@ -189,7 +189,7 @@ local function createNewHealthBars(companions)
 		labelMenu.autoHeight = true
 		labelMenu.flowDirection = "left_to_right"
         --создаем строку с именем компаньона
-        local nameplate = labelMenu:createRect():createLabel{
+        local nameplate = labelMenu:createRect():createTextSelect{
             text = companionRef.object.name
         }
         --Add a top border to create some space between individual bars
@@ -197,8 +197,9 @@ local function createNewHealthBars(companions)
         nameplate.parent.autoWidth = true
         nameplate.parent.autoHeight = true
         nameplate.parent.alpha = cf.NameBackgroundAlpha / 100
+        nameplate.widget.idleActive = tes3ui.getPalette("normal_pressed_color")
         -- начать диалог с компаньоном при клике на его имя в списке.
-        nameplate:registerAfter("mouseDown", function()
+        nameplate:registerAfter("mouseClick", function()
             tes3.runLegacyScript({ reference = companionRef, command = "ForceGreeting" })
         end)
 
