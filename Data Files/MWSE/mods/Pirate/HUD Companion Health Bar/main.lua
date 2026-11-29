@@ -188,12 +188,29 @@ local function createNewHealthBars(companions)
 		labelMenu.autoWidth = true
 		labelMenu.autoHeight = true
 		labelMenu.flowDirection = "left_to_right"
+        -- отступ сверху, между компаньонами
+        labelMenu.borderTop = 2
+
+        --create compass
+        local compass = labelMenu:createRect():createImage({id = "CompanionCompass", path = "Textures\\compass.dds"})
+        compass.parent.alpha = 1
+        compass.parent.width = 18
+        compass.parent.height = 18
+        compass.parent.absolutePosAlignY = 0.5
+        compass.parent.borderAllSides = cf.blockSpacing
+        compass.scaleMode = true
+        compass.width = 14
+        compass.height = 14
+        --compass.parent.borderTop = 6
+        --compass.parent.borderLeft = 6
+        compass.absolutePosAlignY = 0.5
+        compass.absolutePosAlignX = 0.5
         --создаем строку с именем компаньона
         local nameplate = labelMenu:createRect():createTextSelect{
             text = companionRef.object.name
         }
         --Add a top border to create some space between individual bars
-        nameplate.borderTop = 2
+        --nameplate.parent.borderTop = 2
         nameplate.parent.autoWidth = true
         nameplate.parent.autoHeight = true
         nameplate.parent.alpha = cf.NameBackgroundAlpha / 100
