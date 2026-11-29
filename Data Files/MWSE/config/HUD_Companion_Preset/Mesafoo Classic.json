@@ -1,6 +1,7 @@
 {
   "HUDPositionX":0,
   "HUDPositionY":0,
+  "NameBackgroundAlpha":0,
   "BarBackgroundAlpha":0,
   "showValuesHealth":true,
   "barBlockAlignY":0.5,

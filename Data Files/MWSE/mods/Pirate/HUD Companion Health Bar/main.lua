@@ -756,6 +756,7 @@ function mcm.updateOptions()
 	end
     mcm.updatePosition()
     mcm.updateBarBgAlpha()
+    mcm.updateNameplateBgAlpha()
     mcm.updateBgAlpha()
     mcm.updateIconBgAlpha()
     mcm.updateShowValues()
