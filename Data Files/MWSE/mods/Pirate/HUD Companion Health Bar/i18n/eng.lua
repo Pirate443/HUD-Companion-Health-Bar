@@ -64,6 +64,12 @@ local this = {
     ["mcm.name.BgAlpha.desc"] = "This parameter determines the opacity of the Nameplate background.\n\n\z
     At 0, the Nameplate background is fully transparent.\n\z
     At 100, the Nameplate background is fully opaque.",
+    ["mcm.compass.OnOff.label"] = "Show Сompass",
+    ["mcm.compass.OnOff.desc"] = "This setting enables the display of a compass that indicates the direction in which each companion is located.",
+    ["mcm.compass.BgAlpha.label"] = "Сompass Background Alpha:",
+    ["mcm.compass.BgAlpha.desc"] = "This parameter determines the opacity of the Сompass background.\n\n\z
+    At 0, the Сompass background is fully transparent.\n\z
+    At 100, the Сompass background is fully opaque.",
     ["mcm.HealthBar.Pos.label"] = "Health bar position",
     ["mcm.HealthBar.Pos.desc"] = "This parameter determines the position of the health bar in the HUD.",
     ["mcm.HealthBar.Pos.combined"] = "Combined block",

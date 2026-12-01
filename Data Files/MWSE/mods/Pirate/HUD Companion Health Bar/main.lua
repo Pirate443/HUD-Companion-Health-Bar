@@ -235,12 +235,17 @@ local function createNewHealthBars(companions)
         labelMenu.borderTop = 2
 
         --create compass
-        local compassSlot = labelMenu:createRect()
-        compassSlot.alpha = 0.60
+        local compassSlot = labelMenu:createThinBorder():createRect()
+        compassSlot.parent.width = 18 + cf.blockSpacing*2
+        compassSlot.parent.height = 18 + cf.blockSpacing*2
+        compassSlot.parent.borderAllSides = cf.blockSpacing
+        --compassSlot.parent.paddingAllSides = config.BorderSize
+        compassSlot.alpha = cf.compassBgAlpha / 100
         compassSlot.width = 18
         compassSlot.height = 18
         compassSlot.absolutePosAlignY = 0.5
-        compassSlot.borderAllSides = cf.blockSpacing
+        compassSlot.absolutePosAlignX = 0.5
+        --compassSlot.borderAllSides = cf.blockSpacing
         --compassSlot.borderTop = 8
         --compassSlot.borderLeft = 8
         local compass = compassSlot:createBlock():createImage({id = "CompanionCompass", path = "Textures\\compass.dds"})
@@ -252,6 +257,7 @@ local function createNewHealthBars(companions)
         compass.width = 9
         compass.height = 9
         --compass.absolutePosAlignY = 0.5
+compassSlot.parent.visible = cf.compassSlot
 
         --создаем строку с именем компаньона
         local nameplate = labelMenu:createRect():createTextSelect{
@@ -260,8 +266,16 @@ local function createNewHealthBars(companions)
         --Add a top border to create some space between individual bars
         --nameplate.parent.borderTop = 2
         nameplate.parent.autoWidth = true
-        nameplate.parent.autoHeight = true
+        --nameplate.parent.autoHeight = true
+nameplate.parent.height = 18 + cf.blockSpacing*2
         nameplate.parent.alpha = cf.NameBackgroundAlpha / 100
+nameplate.parent.borderAllSides = cf.blockSpacing
+--nameplate.parent.absolutePosAlignY = 1
+--nameplate.autoWidth = true
+--nameplate.autoHeight = true
+nameplate.absolutePosAlignY = 0.5
+nameplate.borderLeft = 2
+nameplate.borderRight = 2
         nameplate.widget.idleActive = tes3ui.getPalette("normal_pressed_color")
         -- начать диалог с компаньоном при клике на его имя в списке.
         nameplate:registerAfter("mouseClick", function()
@@ -647,6 +661,13 @@ function mcm.updateNameplateBgAlpha()
     end
 end
 
+function mcm.updateСompassBgAlpha()
+    if not companionHealthBars.healthBars then return end
+    for _, companionBar in pairs(companionHealthBars.healthBars) do
+        companionBar.compassSlot.alpha = cf.compassBgAlpha / 100
+    end
+end
+
 function mcm.updateBgAlpha()
     if companionHealthBars.mainHealthBarMenu and companionHealthBars.mainHealthBarMenu.menu then
         companionHealthBars.mainHealthBarMenu.menu.alpha = cf.HUDBackgroundAlpha / 100
@@ -727,7 +748,11 @@ function mcm.updateHUDSize()
 
     for _, companionBar in pairs(companionHealthBars.healthBars) do
         if companionBar.compassSlot then
-            companionBar.compassSlot.borderAllSides = cf.blockSpacing
+            companionBar.compassSlot.parent.borderAllSides = cf.blockSpacing
+            companionBar.compassSlot.parent.visible = cf.compassSlot
+        end
+        if companionBar.nameplate then
+            companionBar.nameplate.parent.borderAllSides = cf.blockSpacing
         end
         if companionBar.barMenu0 then
             companionBar.barMenu0.parent.borderAllSides = cf.blockSpacing
@@ -810,6 +835,7 @@ function mcm.updateOptions()
     mcm.updatePosition()
     mcm.updateBarBgAlpha()
     mcm.updateNameplateBgAlpha()
+    mcm.updateСompassBgAlpha()
     mcm.updateBgAlpha()
     mcm.updateIconBgAlpha()
     mcm.updateShowValues()

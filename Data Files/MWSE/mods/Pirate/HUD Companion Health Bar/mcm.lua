@@ -168,6 +168,7 @@ local function registerMCM()
             mcm.updatePosition()
             mcm.updateBarBgAlpha()
             mcm.updateNameplateBgAlpha()
+            mcm.updateСompassBgAlpha()
             mcm.updateBgAlpha()
             mcm.updateIconBgAlpha()
             mcm.updateShowValues()
@@ -294,7 +295,7 @@ local function registerMCM()
     category1:createSlider{
         label = i18n("mcm.name.BgAlpha.label") .. " %s%%",
         description = i18n("mcm.name.BgAlpha.desc"),
-        defaultSetting = config.mcmDefault.BarBackgroundAlpha,
+        defaultSetting = config.mcmDefault.NameBackgroundAlpha,
         restartRequired = false,
         min = 0,
         max = 100,
@@ -303,6 +304,32 @@ local function registerMCM()
         variable = mwse.mcm.createTableVariable{ id = "NameBackgroundAlpha", table = config.mcm },
         callback = function()
             mcm.updateNameplateBgAlpha()
+        end
+    }
+
+    category1:createOnOffButton {
+        label = i18n("mcm.compass.OnOff.label"),
+        description = i18n("mcm.compass.OnOff.desc"),
+        defaultSetting = config.mcmDefault.compassSlot,
+        restartRequired = false,
+        variable = mwse.mcm.createTableVariable{ id = "compassSlot", table = config.mcm },
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    category1:createSlider{
+        label = i18n("mcm.compass.BgAlpha.label") .. " %s%%",
+        description = i18n("mcm.compass.BgAlpha.desc"),
+        defaultSetting = config.mcmDefault.compassBgAlpha,
+        restartRequired = false,
+        min = 0,
+        max = 100,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{ id = "compassBgAlpha", table = config.mcm },
+        callback = function()
+            mcm.updateСompassBgAlpha()
         end
     }
 
