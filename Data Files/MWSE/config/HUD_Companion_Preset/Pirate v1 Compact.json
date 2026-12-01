@@ -1,7 +1,9 @@
 {
   "HUDPositionX":0,
   "HUDPositionY":0,
-  "NameBackgroundAlpha":0,
+  "NameBackgroundAlpha":60,
+  "compassSlot":false,
+  "compassBgAlpha":60,
   "BarBackgroundAlpha":60,
   "showValuesHealth":true,
   "barBlockAlignY":0.5,

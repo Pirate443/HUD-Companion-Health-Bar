@@ -256,7 +256,6 @@ local function createNewHealthBars(companions)
         compass.scaleMode = true
         compass.width = 9
         compass.height = 9
-        --compass.absolutePosAlignY = 0.5
 compassSlot.parent.visible = cf.compassSlot
 
         --создаем строку с именем компаньона
