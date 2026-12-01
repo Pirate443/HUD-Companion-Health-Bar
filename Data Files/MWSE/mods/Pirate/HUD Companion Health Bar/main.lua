@@ -167,6 +167,47 @@ local function updateAllHealthBarValues()
             image2.visible = true
         end
         image.parent.visible = cf.weaponSlot
+        local compass = companionBar.compass
+        --update compass. Код обновления компаса взят из мода "Compass for Companion HealthBars MWSE" от Shanjaq.
+        if compass.sceneNode then
+            local comp = companionBar.companionRef
+            --if not comp then goto continue end
+            --if not comp.sceneNode then goto continue end
+
+            local p = tes3.player.sceneNode.worldTransform
+            local f = comp.sceneNode.worldTransform
+
+            local direction = p.rotation:transpose() * (f.translation - p.translation)
+            local angle = -math.atan2(direction.x, direction.y)
+
+            local m = tes3matrix33.new()
+            m:toRotationY(angle)
+
+            --origin is actually the center of the texture - Greatness7
+            local trishape = compass.sceneNode.children[1]
+            if trishape and trishape.data then
+                local v = trishape.data.vertices
+                log:trace("compass verts: %s %s %s | %s %s %s | %s %s %s | %s %s %s",
+                v[1].x, v[1].y, v[1].z,
+                v[2].x, v[2].y, v[2].z,
+                v[3].x, v[3].y, v[3].z,
+                v[4].x, v[4].y, v[4].z)
+            end
+            --if trishape.name ~= "modified" then
+                --trishape.name = "modified"
+                trishape.data.vertices[1] = tes3vector3.new(-9,0,9)
+                trishape.data.vertices[2] = tes3vector3.new(-9,0,-9)
+                trishape.data.vertices[3] = tes3vector3.new(9,0,9)
+                trishape.data.vertices[4] = tes3vector3.new(9,0,-9)
+                trishape.data:markAsChanged()
+                trishape:update()
+            --end
+
+            compass.sceneNode.rotation = m
+
+            compass.sceneNode:update()
+        end
+        --::continue::
 	end
 end
 
@@ -187,24 +228,31 @@ local function createNewHealthBars(companions)
 		--labelMenu.minWidth = 200
 		labelMenu.autoWidth = true
 		labelMenu.autoHeight = true
+        --labelMenu.autoHeight = false
+        --labelMenu.height = 18
 		labelMenu.flowDirection = "left_to_right"
         -- отступ сверху, между компаньонами
         labelMenu.borderTop = 2
 
         --create compass
-        local compass = labelMenu:createRect():createImage({id = "CompanionCompass", path = "Textures\\compass.dds"})
-        compass.parent.alpha = 1
-        compass.parent.width = 18
-        compass.parent.height = 18
-        compass.parent.absolutePosAlignY = 0.5
-        compass.parent.borderAllSides = cf.blockSpacing
+        local compassSlot = labelMenu:createRect()
+        compassSlot.alpha = 0.60
+        compassSlot.width = 18
+        compassSlot.height = 18
+        compassSlot.absolutePosAlignY = 0.5
+        compassSlot.borderAllSides = cf.blockSpacing
+        --compassSlot.borderTop = 8
+        --compassSlot.borderLeft = 8
+        local compass = compassSlot:createBlock():createImage({id = "CompanionCompass", path = "Textures\\compass.dds"})
+        compass.parent.width = 9
+        compass.parent.height = 9
+        compass.parent.absolutePosAlignY = 1
+        compass.parent.absolutePosAlignX = 1
         compass.scaleMode = true
-        compass.width = 14
-        compass.height = 14
-        --compass.parent.borderTop = 6
-        --compass.parent.borderLeft = 6
-        compass.absolutePosAlignY = 0.5
-        compass.absolutePosAlignX = 0.5
+        compass.width = 9
+        compass.height = 9
+        --compass.absolutePosAlignY = 0.5
+
         --создаем строку с именем компаньона
         local nameplate = labelMenu:createRect():createTextSelect{
             text = companionRef.object.name
@@ -377,6 +425,8 @@ local function createNewHealthBars(companions)
             blockHealth = blockHealth,
             barMenu0 = healthBarMenuAlt,
             nameplate = nameplate,
+            compassSlot = compassSlot,
+            compass = compass,
 		}
 	end
 end
@@ -676,6 +726,9 @@ function mcm.updateHUDSize()
     local AltBarWidth = sizes.AltBarWidth
 
     for _, companionBar in pairs(companionHealthBars.healthBars) do
+        if companionBar.compassSlot then
+            companionBar.compassSlot.borderAllSides = cf.blockSpacing
+        end
         if companionBar.barMenu0 then
             companionBar.barMenu0.parent.borderAllSides = cf.blockSpacing
             companionBar.barMenu0.parent.width = AltBarWidth
@@ -767,11 +820,11 @@ function mcm.updateOptions()
 end
 
 local function tooltips()
-if not companionHealthBars.healthBars then return end
+    if not companionHealthBars.healthBars then return end
 	for _, companionBar in pairs(companionHealthBars.healthBars) do
 		local companionRef = companionBar.companionRef
 		local image = companionBar.image
-		if not companionRef and not companionRef.mobile then return end
+		if not companionRef or not companionRef.mobile then return end
 		local weapon = companionRef.mobile.readiedWeapon
 		local magic1 = companionRef.mobile.currentEnchantedItem
 		local magic2 = companionRef.mobile.currentSpell
