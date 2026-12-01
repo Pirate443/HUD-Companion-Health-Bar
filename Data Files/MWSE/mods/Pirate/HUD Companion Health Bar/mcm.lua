@@ -46,6 +46,10 @@ local function addSideBar(component)
         text = i18n("mcm.Mesafoo"),
         url = "https://www.nexusmods.com/profile/mesafoo",
     }
+    creditsCategory:createHyperLink{
+        text = i18n("mcm.Shanjaq"),
+        url = "https://www.nexusmods.com/profile/AstralJam8",
+    }
 
     --creditsCategory:createInfo{ text = credit.text }
 end

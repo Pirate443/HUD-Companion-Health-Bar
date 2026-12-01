@@ -10,8 +10,9 @@ local this = {
     ["mcm.Pirate"] = "Мод сделал Pirate.",
     ["mcm.Spammer21"] = "Spammer21 - автор доработанной версии мода \"More Detailed Companion HealthBars MWSE Lua Script\".",
     ["mcm.Mesafoo"] = "Mesafoo - автор оригинального мода \"Companion Health Bars MWSE Lua Script\".",
+    ["mcm.Shanjaq"] = "Shanjaq - автор мода \"Compass for Companion HealthBars MWSE Lua Script\".",
     ["mcm.ModDescription"] = "Этот мод добавляет интерфейс здоровья компаньонов. Для каждого компаньона отображается шкала здоровья, магии, запаса сил и слот экипированного оружия или магии.\n\n\z
-    Мод является доработанной версией мода \"Шкала здоровья компаньонов\" от Spammer21.",
+    Мод является доработанной версией мода \"Шкала здоровья компаньонов\" от Spammer21. Для функции компаса исползован код из мода \"Compass for Companion HealthBars MWSE Lua Script\" от Shanjaq.",
     ["mcm.Links"] = "Ссылки",
     ["mcm.Credits"] = "Авторы",
     ["mcm.generalSettings"] = "Общие настройки",

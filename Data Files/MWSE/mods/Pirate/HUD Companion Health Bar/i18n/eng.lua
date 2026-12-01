@@ -10,8 +10,9 @@ local this = {
     ["mcm.Pirate"] = "Mod by Pirate.",
     ["mcm.Spammer21"] = "Spammer21 is the author update of the \"More Detailed Companion HealthBars MWSE Lua Script\" mod.",
     ["mcm.Mesafoo"] = "Mesafoo is the author of the \"Companion Health Bars MWSE Lua Script\".",
+    ["mcm.Shanjaq"] = "Shanjaq is the author of the \"Compass for Companion HealthBars MWSE Lua Script\".",
     ["mcm.ModDescription"] = "This mod adds a companion health bar HUD to the game's UI. Each companion displays their health, magicka, stamina, and equipped weapon\\magic slot.\n\n\z
-    The mod is an improved version of the \"More Detailed Companion HealthBars\" mod by Spammer21.",
+    The mod is an improved version of the \"More Detailed Companion HealthBars\" mod by Spammer21. The compass functionality uses code from the \"Compass for Companion HealthBars MWSE Lua Script\" mod by Shanjaq.",
     ["mcm.Links"] = "Links",
     ["mcm.Credits"] = "Credits",
     ["mcm.generalSettings"] = "General Settings",
