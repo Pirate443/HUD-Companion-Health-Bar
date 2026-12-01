@@ -846,6 +846,7 @@ function mcm.updateOptions()
 end
 
 local function tooltips()
+    if not tes3.menuMode() then return end
     if not companionHealthBars.healthBars then return end
 	for _, companionBar in pairs(companionHealthBars.healthBars) do
 		local companionRef = companionBar.companionRef
