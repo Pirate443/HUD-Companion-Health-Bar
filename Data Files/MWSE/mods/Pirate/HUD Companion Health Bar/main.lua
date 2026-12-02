@@ -34,7 +34,7 @@ local function calculateSizes()
     -- Размер компаса
     local compassSizes = 18
     local compassVertices = compassSizes/2
-    local compassSlotSizes = compassSizes + cf.blockSpacing*2
+    local compassSlotSizes = compassSizes + config.BorderSize*2
     -- высота поля имени компаньона, если компас выключен
     local nameBgHeight = 18
     -- высота поля имени компаньона, если компас включен
