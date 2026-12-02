@@ -559,6 +559,63 @@ local function registerMCM()
         end
     }
 
+    local categoryEncumb = manualSettingsPage:createCategory{
+    label = i18n("mcm.categoryEncumb.label"),
+    --description = i18n("mcm.categoryEncumb.desc"),
+    }
+
+    categoryEncumb:createOnOffButton {
+        label = i18n("mcm.encumbBar.label"),
+        description = i18n("mcm.encumbBar.desc"),
+        defaultSetting = config.mcmDefault.encumbBar,
+        restartRequired = false,
+        variable = mwse.mcm.createTableVariable{ id = "encumbBar", table = config.mcm },
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    categoryEncumb:createOnOffButton {
+        label = i18n("mcm.showValuesEncumb.label"),
+        description = i18n("mcm.showValuesEncumb.desc"),
+        defaultSetting = config.mcmDefault.showValuesEncumb,
+        restartRequired = false,
+        variable = mwse.mcm.createTableVariable{ id = "showValuesEncumb", table = config.mcm },
+        callback = function()
+            mcm.updateShowValues()
+        end
+    }
+
+    categoryEncumb:createSlider{
+        label = i18n("mcm.encumbBarWidth.label"),
+        description = i18n("mcm.encumbBarWidth.desc"),
+        defaultSetting = config.mcmDefault.encumbBarWidth,
+        restartRequired = false,
+        min = 30,
+        max = 200,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{id = "encumbBarWidth", table = config.mcm},
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    categoryEncumb:createSlider{
+        label = i18n("mcm.encumbBarHeight.label"),
+        description = i18n("mcm.encumbBarHeight.desc"),
+        defaultSetting = config.mcmDefault.encumbBarHeight,
+        restartRequired = false,
+        min = 5,
+        max = 32,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{id = "encumbBarHeight", table = config.mcm},
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
     local category6 = manualSettingsPage:createCategory{
     label = i18n("mcm.category6.label"),
     --description = i18n("mcm.category6.desc"),

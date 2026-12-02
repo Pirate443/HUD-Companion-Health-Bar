@@ -45,11 +45,14 @@ local function calculateSizes()
     if cf.healthBarPos == "combined" and cf.healthBarWidth then BarWidth = math.max(BarWidth, cf.healthBarWidth) end
     if cf.magickaBar and cf.magickaBarWidth then BarWidth = math.max(BarWidth, cf.magickaBarWidth) end
     if cf.fatigueBar and cf.fatigueBarWidth then BarWidth = math.max(BarWidth, cf.fatigueBarWidth) end
+    if cf.encumbBar and cf.encumbBarWidth then BarWidth = math.max(BarWidth, cf.encumbBarWidth) end
+
     -- Высота блока шкал (сумма высот видимых шкал)
     local BarHeight = 0
     if cf.healthBarPos == "combined" and cf.healthBarHeight then BarHeight = BarHeight + cf.healthBarHeight end
     if cf.magickaBar and cf.magickaBarHeight then BarHeight = BarHeight + cf.magickaBarHeight end
     if cf.fatigueBar and cf.fatigueBarHeight then BarHeight = BarHeight + cf.fatigueBarHeight end
+    if cf.encumbBar and cf.encumbBarHeight then BarHeight = BarHeight + cf.encumbBarHeight end
     -- Ширина общего блока (если слот выключен)
     local blockWidth = BarWidth + cf.blockSpacing*2
     -- размеры слота (если слот выключен)
@@ -123,15 +126,18 @@ local function updateAllHealthBarValues()
 		local barWidget = companionBar.barMenu.widget
 		local bar2Widget = companionBar.barMenu2.widget
 		local bar3Widget = companionBar.barMenu3.widget
+        local bar4Widget = companionBar.barMenu4.widget
 		local image = companionBar.image
 		if not companionRef and not companionRef.mobile then return end
 		local npcHealth = companionRef and companionRef.mobile and companionRef.mobile.health
 		local npcMagicka = companionRef and companionRef.mobile and companionRef.mobile.magicka
 		local npcFatigue = companionRef and companionRef.mobile and companionRef.mobile.fatigue
+        local npcEncumb = companionRef and companionRef.mobile and companionRef.mobile.encumbrance
 		companionBar.barMenu0.parent.visible = cf.healthBarPos == "separate"
 		companionBar.barMenu.parent.visible = cf.healthBarPos == "combined"
 		companionBar.barMenu2.parent.visible = cf.magickaBar
 		companionBar.barMenu3.parent.visible = cf.fatigueBar
+        companionBar.barMenu4.parent.visible = cf.encumbBar
 		if not barWidget then return end
         bar0Widget.max = npcHealth.base
 		bar0Widget.current = npcHealth.current
@@ -141,6 +147,8 @@ local function updateAllHealthBarValues()
 		bar2Widget.current = npcMagicka.current
 		bar3Widget.max = npcFatigue.base
 		bar3Widget.current = npcFatigue.current
+        bar4Widget.max = npcEncumb.base
+        bar4Widget.current = npcEncumb.current
         local image1 = companionBar.image1
         local image2 = companionBar.image2
 		local weapon = companionRef.mobile.readiedWeapon
@@ -342,6 +350,11 @@ local function createNewHealthBars(companions)
 			current = companionRef.mobile.fatigue.current,
 			max = companionRef.mobile.fatigue.base
 		}
+		local encumbBarMenu = block2:createRect():createFillBar{
+			id = healthBarMenuID.."e",
+			current = companionRef.mobile.encumbrance.current,
+			max = companionRef.mobile.encumbrance.base
+		}
         healthBarMenu.parent.width = cf.healthBarWidth
         healthBarMenu.parent.height = cf.healthBarHeight
         healthBarMenu.parent.alpha = cf.BarBackgroundAlpha / 100
@@ -368,6 +381,15 @@ local function createNewHealthBars(companions)
         fatigueBarMenu.height = cf.fatigueBarHeight
         fatigueBarMenu.widget.showText = cf.showValuesFatigue
         fatigueBarMenu.parent.visible = cf.fatigueBar
+
+        encumbBarMenu.parent.width = cf.encumbBarWidth
+        encumbBarMenu.parent.height = cf.encumbBarHeight
+        encumbBarMenu.parent.alpha = cf.BarBackgroundAlpha / 100
+        encumbBarMenu.widget.fillColor = tes3ui.getPalette("normal_pressed_color")
+        encumbBarMenu.width = cf.encumbBarWidth
+        encumbBarMenu.height = cf.encumbBarHeight
+        encumbBarMenu.widget.showText = cf.showValuesEncumb
+        encumbBarMenu.parent.visible = cf.encumbBar
 
         -- Weapon Slot
 		local image = block:createThinBorder():createRect({id = "CHB_SpaFork_images", color = {0,0,0}})
@@ -455,6 +477,7 @@ local function createNewHealthBars(companions)
             nameplate = nameplate,
             compassSlot = compassSlot,
             compass = compass,
+            barMenu4 = encumbBarMenu,
 		}
 	end
 end
@@ -665,6 +688,7 @@ function mcm.updateBarBgAlpha()
         companionBar.barMenu.parent.alpha = cf.BarBackgroundAlpha / 100
         companionBar.barMenu2.parent.alpha = cf.BarBackgroundAlpha / 100
         companionBar.barMenu3.parent.alpha = cf.BarBackgroundAlpha / 100
+        companionBar.barMenu4.parent.alpha = cf.BarBackgroundAlpha / 100
     end
 end
 
@@ -712,6 +736,9 @@ function mcm.updateShowValues()
         end
         if companionBar.barMenu3 then
             companionBar.barMenu3.widget.showText = cf.showValuesFatigue
+        end
+        if companionBar.barMenu4 then
+            companionBar.barMenu4.widget.showText = cf.showValuesEncumb
         end
     end
 end
@@ -813,6 +840,13 @@ function mcm.updateHUDSize()
             companionBar.barMenu3.width = cf.fatigueBarWidth
             companionBar.barMenu3.height = cf.fatigueBarHeight
             companionBar.barMenu3.parent.visible = cf.fatigueBar
+        end
+        if companionBar.barMenu4 then
+            companionBar.barMenu4.parent.width = cf.encumbBarWidth
+            companionBar.barMenu4.parent.height = cf.encumbBarHeight
+            companionBar.barMenu4.width = cf.encumbBarWidth
+            companionBar.barMenu4.height = cf.encumbBarHeight
+            companionBar.barMenu4.parent.visible = cf.encumbBar
         end
         if companionBar.image then
             companionBar.image.width = cf.SlotIconSize
