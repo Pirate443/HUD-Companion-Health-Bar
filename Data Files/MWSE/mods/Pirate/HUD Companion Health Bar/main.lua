@@ -31,6 +31,15 @@ local function getEquippedWeapon(companionRef)
 end
 
 local function calculateSizes()
+    -- Размер компаса
+    local compassSizes = 18
+    local compassVertices = compassSizes/2
+    local compassSlotSizes = compassSizes + cf.blockSpacing*2
+    -- высота поля имени компаньона, если компас выключен
+    local nameBgHeight = 18
+    -- высота поля имени компаньона, если компас включен
+    if cf.compassSlot then nameBgHeight = compassSlotSizes end
+
     -- Ширина блока шкал (максимальная из видимых шкал)
     local BarWidth = 0
     if cf.healthBarPos == "combined" and cf.healthBarWidth then BarWidth = math.max(BarWidth, cf.healthBarWidth) end
@@ -58,6 +67,10 @@ local function calculateSizes()
         AltBarWidth = cf.healthBarWidth + SlotWidth + cf.blockSpacing*2
     end
     return {
+        compassSizes = compassSizes,
+        compassVertices = compassVertices,
+        compassSlotSizes = compassSlotSizes,
+        nameBgHeight = nameBgHeight,
         BarWidth = BarWidth,
         BarHeight = BarHeight,
         blockWidth = blockWidth,
@@ -214,6 +227,10 @@ end
 
 local function createNewHealthBars(companions)
     local sizes = calculateSizes()
+    local compassSizes = sizes.compassSizes
+    local compassVertices = sizes.compassVertices
+    local compassSlotSizes = sizes.compassSlotSizes
+    local nameBgHeight = sizes.nameBgHeight
     local BarWidth   = sizes.BarWidth
     local BarHeight  = sizes.BarHeight
     local blockWidth = sizes.blockWidth
@@ -235,23 +252,25 @@ local function createNewHealthBars(companions)
 
         --create compass
         local compassSlot = labelMenu:createThinBorder():createRect()
-        compassSlot.parent.width = 18 + cf.blockSpacing*2
-        compassSlot.parent.height = 18 + cf.blockSpacing*2
-        compassSlot.parent.borderAllSides = cf.blockSpacing
+        compassSlot.parent.width = compassSlotSizes
+        compassSlot.parent.height = compassSlotSizes
+        --compassSlot.parent.borderAllSides = cf.blockSpacing
+        compassSlot.parent.borderLeft = cf.blockSpacing
+        compassSlot.parent.borderRight = cf.blockSpacing
         compassSlot.alpha = cf.compassBgAlpha / 100
-        compassSlot.width = 18
-        compassSlot.height = 18
+        compassSlot.width = compassSizes
+        compassSlot.height = compassSizes
         compassSlot.absolutePosAlignY = 0.5
         compassSlot.absolutePosAlignX = 0.5
         --compassSlot.borderAllSides = cf.blockSpacing
         local compass = compassSlot:createBlock():createImage({id = "CompanionCompass", path = "Textures\\compass.dds"})
-        compass.parent.width = 9
-        compass.parent.height = 9
+        compass.parent.width = compassVertices
+        compass.parent.height = compassVertices
         compass.parent.absolutePosAlignY = 1
         compass.parent.absolutePosAlignX = 1
         compass.scaleMode = true
-        compass.width = 9
-        compass.height = 9
+        compass.width = compassVertices
+        compass.height = compassVerticess
         compassSlot.parent.visible = cf.compassSlot
 
         --создаем строку с именем компаньона
@@ -262,9 +281,10 @@ local function createNewHealthBars(companions)
         --nameplate.parent.borderTop = 2
         nameplate.parent.autoWidth = true
         --nameplate.parent.autoHeight = true
-        nameplate.parent.height = 18 + cf.blockSpacing*2
+        nameplate.parent.height = nameBgHeight
         nameplate.parent.alpha = cf.NameBackgroundAlpha / 100
-        nameplate.parent.borderAllSides = cf.blockSpacing
+        --nameplate.parent.borderAllSides = cf.blockSpacing
+        nameplate.parent.borderLeft = cf.blockSpacing
         --nameplate.parent.absolutePosAlignY = 1
         nameplate.absolutePosAlignY = 0.5
         nameplate.borderLeft = 2
@@ -733,6 +753,7 @@ function mcm.updateHUDSize()
     if not companionHealthBars.healthBars then return end
 
     local sizes = calculateSizes()
+    local nameBgHeight = sizes.nameBgHeight
     local BarWidth   = sizes.BarWidth
     local BarHeight  = sizes.BarHeight
     local blockWidth = sizes.blockWidth
@@ -742,11 +763,15 @@ function mcm.updateHUDSize()
 
     for _, companionBar in pairs(companionHealthBars.healthBars) do
         if companionBar.compassSlot then
-            companionBar.compassSlot.parent.borderAllSides = cf.blockSpacing
+            --companionBar.compassSlot.parent.borderAllSides = cf.blockSpacing
+            companionBar.compassSlot.parent.borderLeft = cf.blockSpacing
+            companionBar.compassSlot.parent.borderRight = cf.blockSpacing
             companionBar.compassSlot.parent.visible = cf.compassSlot
         end
         if companionBar.nameplate then
-            companionBar.nameplate.parent.borderAllSides = cf.blockSpacing
+            companionBar.nameplate.parent.height = nameBgHeight
+            --companionBar.nameplate.parent.borderAllSides = cf.blockSpacing
+            companionBar.nameplate.parent.borderLeft = cf.blockSpacing
         end
         if companionBar.barMenu0 then
             companionBar.barMenu0.parent.borderAllSides = cf.blockSpacing
