@@ -297,221 +297,6 @@ local function registerMCM()
     }
 
     category1:createSlider{
-        label = i18n("mcm.name.BgAlpha.label") .. " %s%%",
-        description = i18n("mcm.name.BgAlpha.desc"),
-        defaultSetting = config.mcmDefault.NameBackgroundAlpha,
-        restartRequired = false,
-        min = 0,
-        max = 100,
-        step = 1,
-        jump = 10,
-        variable = mwse.mcm.createTableVariable{ id = "NameBackgroundAlpha", table = config.mcm },
-        callback = function()
-            mcm.updateNameplateBgAlpha()
-        end
-    }
-
-    category1:createOnOffButton {
-        label = i18n("mcm.compass.OnOff.label"),
-        description = i18n("mcm.compass.OnOff.desc"),
-        defaultSetting = config.mcmDefault.compassSlot,
-        restartRequired = false,
-        variable = mwse.mcm.createTableVariable{ id = "compassSlot", table = config.mcm },
-        callback = function()
-            mcm.updateHUDSize()
-        end
-    }
-
-    category1:createSlider{
-        label = i18n("mcm.compass.BgAlpha.label") .. " %s%%",
-        description = i18n("mcm.compass.BgAlpha.desc"),
-        defaultSetting = config.mcmDefault.compassBgAlpha,
-        restartRequired = false,
-        min = 0,
-        max = 100,
-        step = 1,
-        jump = 10,
-        variable = mwse.mcm.createTableVariable{ id = "compassBgAlpha", table = config.mcm },
-        callback = function()
-            mcm.updateСompassBgAlpha()
-        end
-    }
-
-    HealthBarPosDropdown = category1:createDropdown {
-        label = i18n("mcm.HealthBar.Pos.label"),
-        description = i18n("mcm.HealthBar.Pos.desc"),
-        defaultSetting = config.mcmDefault.healthBarPos,
-        options  = {
-            { label = i18n("mcm.HealthBar.Pos.combined"), value = "combined" },
-            { label = i18n("mcm.HealthBar.Pos.separate"), value = "separate" },
-        },
-        variable = mwse.mcm.createTableVariable { id = "healthBarPos", table = config.mcm },
-        callback = function()
-            mcm.updateHUDSize()
-        end
-    }
-
-    category1:createOnOffButton {
-        label = i18n("mcm.showValuesHealth.label"),
-        description = i18n("mcm.showValuesHealth.desc"),
-        defaultSetting = config.mcmDefault.showValuesHealth,
-        restartRequired = false,
-        variable = mwse.mcm.createTableVariable{ id = "showValuesHealth", table = config.mcm },
-        callback = function()
-            mcm.updateShowValues()
-        end
-    }
-
-    category1:createSlider{
-        label = i18n("mcm.healthBarWidth.label"),
-        description = i18n("mcm.healthBarWidth.desc"),
-        defaultSetting = config.mcmDefault.healthBarWidth,
-        restartRequired = false,
-        min = 30,
-        max = 200,
-        step = 1,
-        jump = 10,
-        variable = mwse.mcm.createTableVariable{id = "healthBarWidth", table = config.mcm},
-        callback = function()
-            mcm.updateHUDSize()
-        end
-    }
-
-    category1:createSlider{
-        label = i18n("mcm.healthBarHeight.label"),
-        description = i18n("mcm.healthBarHeight.desc"),
-        defaultSetting = config.mcmDefault.healthBarHeight,
-        restartRequired = false,
-        min = 5,
-        max = 32,
-        step = 1,
-        jump = 10,
-        variable = mwse.mcm.createTableVariable{id = "healthBarHeight", table = config.mcm},
-        callback = function()
-            mcm.updateHUDSize()
-        end
-    }
-
-    category1:createOnOffButton {
-        label = i18n("mcm.magickaBar.label"),
-        description = i18n("mcm.magickaBar.desc"),
-        defaultSetting = config.mcmDefault.magickaBar,
-        restartRequired = false,
-        variable = mwse.mcm.createTableVariable{ id = "magickaBar", table = config.mcm },
-        callback = function()
-            mcm.updateHUDSize()
-        end
-    }
-
-    category1:createOnOffButton {
-        label = i18n("mcm.showValuesMagicka.label"),
-        description = i18n("mcm.showValuesMagicka.desc"),
-        defaultSetting = config.mcmDefault.showValuesMagicka,
-        restartRequired = false,
-        variable = mwse.mcm.createTableVariable{ id = "showValuesMagicka", table = config.mcm },
-        callback = function()
-            mcm.updateShowValues()
-        end
-    }
-
-    category1:createSlider{
-        label = i18n("mcm.magickaBarWidth.label"),
-        description = i18n("mcm.magickaBarWidth.desc"),
-        defaultSetting = config.mcmDefault.magickaBarWidth,
-        restartRequired = false,
-        min = 30,
-        max = 200,
-        step = 1,
-        jump = 10,
-        variable = mwse.mcm.createTableVariable{id = "magickaBarWidth", table = config.mcm},
-        callback = function()
-            mcm.updateHUDSize()
-        end
-    }
-
-    category1:createSlider{
-        label = i18n("mcm.magickaBarHeight.label"),
-        description = i18n("mcm.magickaBarHeight.desc"),
-        defaultSetting = config.mcmDefault.magickaBarHeight,
-        restartRequired = false,
-        min = 5,
-        max = 32,
-        step = 1,
-        jump = 10,
-        variable = mwse.mcm.createTableVariable{id = "magickaBarHeight", table = config.mcm},
-        callback = function()
-            mcm.updateHUDSize()
-        end
-    }
-
-    category1:createOnOffButton {
-        label = i18n("mcm.fatigueBar.label"),
-        description = i18n("mcm.fatigueBar.desc"),
-        defaultSetting = config.mcmDefault.fatigueBar,
-        restartRequired = false,
-        variable = mwse.mcm.createTableVariable{ id = "fatigueBar", table = config.mcm },
-        callback = function()
-            mcm.updateHUDSize()
-        end
-    }
-
-    category1:createOnOffButton {
-        label = i18n("mcm.showValuesFatigue.label"),
-        description = i18n("mcm.showValuesFatigue.desc"),
-        defaultSetting = config.mcmDefault.showValuesFatigue,
-        restartRequired = false,
-        variable = mwse.mcm.createTableVariable{ id = "showValuesFatigue", table = config.mcm },
-        callback = function()
-            mcm.updateShowValues()
-        end
-    }
-
-    category1:createSlider{
-        label = i18n("mcm.fatigueBarWidth.label"),
-        description = i18n("mcm.fatigueBarWidth.desc"),
-        defaultSetting = config.mcmDefault.fatigueBarWidth,
-        restartRequired = false,
-        min = 30,
-        max = 200,
-        step = 1,
-        jump = 10,
-        variable = mwse.mcm.createTableVariable{id = "fatigueBarWidth", table = config.mcm},
-        callback = function()
-            mcm.updateHUDSize()
-        end
-    }
-
-    category1:createSlider{
-        label = i18n("mcm.fatigueBarHeight.label"),
-        description = i18n("mcm.fatigueBarHeight.desc"),
-        defaultSetting = config.mcmDefault.fatigueBarHeight,
-        restartRequired = false,
-        min = 5,
-        max = 32,
-        step = 1,
-        jump = 10,
-        variable = mwse.mcm.createTableVariable{id = "fatigueBarHeight", table = config.mcm},
-        callback = function()
-            mcm.updateHUDSize()
-        end
-    }
-
-    category1:createSlider{
-        label = i18n("mcm.Bar.BgAlpha.label") .. " %s%%",
-        description = i18n("mcm.Bar.BgAlpha.desc"),
-        defaultSetting = config.mcmDefault.BarBackgroundAlpha,
-        restartRequired = false,
-        min = 0,
-        max = 100,
-        step = 1,
-        jump = 10,
-        variable = mwse.mcm.createTableVariable{ id = "BarBackgroundAlpha", table = config.mcm },
-        callback = function()
-            mcm.updateBarBgAlpha()
-        end
-    }
-
-    category1:createSlider{
         label = i18n("mcm.HUD.BgAlpha.label") .. " %s%%",
         description = i18n("mcm.HUD.BgAlpha.desc"),
         defaultSetting = config.mcmDefault.HUDBackgroundAlpha,
@@ -523,61 +308,6 @@ local function registerMCM()
         variable = mwse.mcm.createTableVariable{ id = "HUDBackgroundAlpha", table = config.mcm },
         callback = function()
             mcm.updateBgAlpha()
-        end
-    }
-
-    category1:createOnOffButton {
-        label = i18n("mcm.weaponSlot.OnOff.label"),
-        description = i18n("mcm.weaponSlot.OnOff.desc"),
-        defaultSetting = config.mcmDefault.weaponSlot,
-        restartRequired = false,
-        variable = mwse.mcm.createTableVariable{ id = "weaponSlot", table = config.mcm },
-        callback = function()
-            mcm.updateHUDSize()
-        end
-    }
-
-    category1:createSlider{
-        label = i18n("mcm.SloticonSize.label"),
-        description = i18n("mcm.SloticonSize.desc"),
-        defaultSetting = config.mcmDefault.SlotIconSize,
-        restartRequired = false,
-        min = 20,
-        max = 96,
-        step = 1,
-        jump = 10,
-        variable = mwse.mcm.createTableVariable{id = "SlotIconSize", table = config.mcm},
-        callback = function()
-            mcm.updateHUDSize()
-        end
-    }
-
-    category1:createSlider{
-        label = i18n("mcm.icon.BgAlpha.label") .. " %s%%",
-        description = i18n("mcm.icon.BgAlpha.desc"),
-        defaultSetting = config.mcmDefault.iconBackgroundAlpha,
-        restartRequired = false,
-        min = 0,
-        max = 100,
-        step = 1,
-        jump = 10,
-        variable = mwse.mcm.createTableVariable{ id = "iconBackgroundAlpha", table = config.mcm },
-        callback = function()
-            mcm.updateIconBgAlpha()
-        end
-    }
-
-    weaponSlotPosDropdown = category1:createDropdown {
-        label = i18n("mcm.weaponSlot.Pos.label"),
-        description = i18n("mcm.weaponSlot.Pos.desc"),
-        defaultSetting = config.mcmDefault.weaponSlotPos,
-        options  = {
-            { label = i18n("mcm.weaponSlot.Pos.left"), value = "left" },
-            { label = i18n("mcm.weaponSlot.Pos.right"), value = "right" },
-        },
-        variable = mwse.mcm.createTableVariable { id = "weaponSlotPos", table = config.mcm },
-        callback = function()
-            mcm.updateSlotPosition()
         end
     }
 
@@ -595,22 +325,247 @@ local function registerMCM()
         end
     }
 
-    weaponSlotAlignYDropdown = category1:createDropdown {
-        label = i18n("mcm.weaponSlot.AlignY.label"),
-        description = i18n("mcm.weaponSlot.AlignY.desc"),
-        defaultSetting = config.mcmDefault.weaponSlotAlignY,
-        options  = {
-            { label = i18n("mcm.weaponSlot.AlignY.top"), value = 0 },
-            { label = i18n("mcm.weaponSlot.AlignY.center"), value = 0.5 },
-            { label = i18n("mcm.weaponSlot.AlignY.bottom"), value = 1 },
-        },
-        variable = mwse.mcm.createTableVariable { id = "weaponSlotAlignY", table = config.mcm },
+    local category2 = manualSettingsPage:createCategory{
+    label = i18n("mcm.category2.label"),
+    --description = i18n("mcm.category2.desc"),
+    }
+
+    category2:createSlider{
+        label = i18n("mcm.name.BgAlpha.label") .. " %s%%",
+        description = i18n("mcm.name.BgAlpha.desc"),
+        defaultSetting = config.mcmDefault.NameBackgroundAlpha,
+        restartRequired = false,
+        min = 0,
+        max = 100,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{ id = "NameBackgroundAlpha", table = config.mcm },
         callback = function()
-            mcm.updateWeaponSlotAlign()
+            mcm.updateNameplateBgAlpha()
         end
     }
 
-    barBlockAlignYDropdown = category1:createDropdown {
+    category2:createOnOffButton {
+        label = i18n("mcm.compass.OnOff.label"),
+        description = i18n("mcm.compass.OnOff.desc"),
+        defaultSetting = config.mcmDefault.compassSlot,
+        restartRequired = false,
+        variable = mwse.mcm.createTableVariable{ id = "compassSlot", table = config.mcm },
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    category2:createSlider{
+        label = i18n("mcm.compass.BgAlpha.label") .. " %s%%",
+        description = i18n("mcm.compass.BgAlpha.desc"),
+        defaultSetting = config.mcmDefault.compassBgAlpha,
+        restartRequired = false,
+        min = 0,
+        max = 100,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{ id = "compassBgAlpha", table = config.mcm },
+        callback = function()
+            mcm.updateСompassBgAlpha()
+        end
+    }
+
+    local category3 = manualSettingsPage:createCategory{
+    label = i18n("mcm.category3.label"),
+    --description = i18n("mcm.category3.desc"),
+    }
+
+    HealthBarPosDropdown = category3:createDropdown {
+        label = i18n("mcm.HealthBar.Pos.label"),
+        description = i18n("mcm.HealthBar.Pos.desc"),
+        defaultSetting = config.mcmDefault.healthBarPos,
+        options  = {
+            { label = i18n("mcm.HealthBar.Pos.combined"), value = "combined" },
+            { label = i18n("mcm.HealthBar.Pos.separate"), value = "separate" },
+        },
+        variable = mwse.mcm.createTableVariable { id = "healthBarPos", table = config.mcm },
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    category3:createOnOffButton {
+        label = i18n("mcm.showValuesHealth.label"),
+        description = i18n("mcm.showValuesHealth.desc"),
+        defaultSetting = config.mcmDefault.showValuesHealth,
+        restartRequired = false,
+        variable = mwse.mcm.createTableVariable{ id = "showValuesHealth", table = config.mcm },
+        callback = function()
+            mcm.updateShowValues()
+        end
+    }
+
+    category3:createSlider{
+        label = i18n("mcm.healthBarWidth.label"),
+        description = i18n("mcm.healthBarWidth.desc"),
+        defaultSetting = config.mcmDefault.healthBarWidth,
+        restartRequired = false,
+        min = 30,
+        max = 200,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{id = "healthBarWidth", table = config.mcm},
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    category3:createSlider{
+        label = i18n("mcm.healthBarHeight.label"),
+        description = i18n("mcm.healthBarHeight.desc"),
+        defaultSetting = config.mcmDefault.healthBarHeight,
+        restartRequired = false,
+        min = 5,
+        max = 32,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{id = "healthBarHeight", table = config.mcm},
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    local category4 = manualSettingsPage:createCategory{
+    label = i18n("mcm.category4.label"),
+    --description = i18n("mcm.category4.desc"),
+    }
+
+    category4:createOnOffButton {
+        label = i18n("mcm.magickaBar.label"),
+        description = i18n("mcm.magickaBar.desc"),
+        defaultSetting = config.mcmDefault.magickaBar,
+        restartRequired = false,
+        variable = mwse.mcm.createTableVariable{ id = "magickaBar", table = config.mcm },
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    category4:createOnOffButton {
+        label = i18n("mcm.showValuesMagicka.label"),
+        description = i18n("mcm.showValuesMagicka.desc"),
+        defaultSetting = config.mcmDefault.showValuesMagicka,
+        restartRequired = false,
+        variable = mwse.mcm.createTableVariable{ id = "showValuesMagicka", table = config.mcm },
+        callback = function()
+            mcm.updateShowValues()
+        end
+    }
+
+    category4:createSlider{
+        label = i18n("mcm.magickaBarWidth.label"),
+        description = i18n("mcm.magickaBarWidth.desc"),
+        defaultSetting = config.mcmDefault.magickaBarWidth,
+        restartRequired = false,
+        min = 30,
+        max = 200,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{id = "magickaBarWidth", table = config.mcm},
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    category4:createSlider{
+        label = i18n("mcm.magickaBarHeight.label"),
+        description = i18n("mcm.magickaBarHeight.desc"),
+        defaultSetting = config.mcmDefault.magickaBarHeight,
+        restartRequired = false,
+        min = 5,
+        max = 32,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{id = "magickaBarHeight", table = config.mcm},
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    local category5 = manualSettingsPage:createCategory{
+    label = i18n("mcm.category5.label"),
+    --description = i18n("mcm.category5.desc"),
+    }
+
+    category5:createOnOffButton {
+        label = i18n("mcm.fatigueBar.label"),
+        description = i18n("mcm.fatigueBar.desc"),
+        defaultSetting = config.mcmDefault.fatigueBar,
+        restartRequired = false,
+        variable = mwse.mcm.createTableVariable{ id = "fatigueBar", table = config.mcm },
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    category5:createOnOffButton {
+        label = i18n("mcm.showValuesFatigue.label"),
+        description = i18n("mcm.showValuesFatigue.desc"),
+        defaultSetting = config.mcmDefault.showValuesFatigue,
+        restartRequired = false,
+        variable = mwse.mcm.createTableVariable{ id = "showValuesFatigue", table = config.mcm },
+        callback = function()
+            mcm.updateShowValues()
+        end
+    }
+
+    category5:createSlider{
+        label = i18n("mcm.fatigueBarWidth.label"),
+        description = i18n("mcm.fatigueBarWidth.desc"),
+        defaultSetting = config.mcmDefault.fatigueBarWidth,
+        restartRequired = false,
+        min = 30,
+        max = 200,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{id = "fatigueBarWidth", table = config.mcm},
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    category5:createSlider{
+        label = i18n("mcm.fatigueBarHeight.label"),
+        description = i18n("mcm.fatigueBarHeight.desc"),
+        defaultSetting = config.mcmDefault.fatigueBarHeight,
+        restartRequired = false,
+        min = 5,
+        max = 32,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{id = "fatigueBarHeight", table = config.mcm},
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    local category6 = manualSettingsPage:createCategory{
+    label = i18n("mcm.category6.label"),
+    --description = i18n("mcm.category6.desc"),
+    }
+
+    category6:createSlider{
+        label = i18n("mcm.Bar.BgAlpha.label") .. " %s%%",
+        description = i18n("mcm.Bar.BgAlpha.desc"),
+        defaultSetting = config.mcmDefault.BarBackgroundAlpha,
+        restartRequired = false,
+        min = 0,
+        max = 100,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{ id = "BarBackgroundAlpha", table = config.mcm },
+        callback = function()
+            mcm.updateBarBgAlpha()
+        end
+    }
+
+    barBlockAlignYDropdown = category6:createDropdown {
         label = i18n("mcm.barBlock.AlignY.label"),
         description = i18n("mcm.barBlock.AlignY.desc"),
         defaultSetting = config.mcmDefault.barBlockAlignY,
@@ -622,6 +577,81 @@ local function registerMCM()
         variable = mwse.mcm.createTableVariable { id = "barBlockAlignY", table = config.mcm },
         callback = function()
             mcm.updateBarBlockAlign()
+        end
+    }
+
+    local category7 = manualSettingsPage:createCategory{
+    label = i18n("mcm.category7.label"),
+    --description = i18n("mcm.category7.desc"),
+    }
+
+    category7:createOnOffButton {
+        label = i18n("mcm.weaponSlot.OnOff.label"),
+        description = i18n("mcm.weaponSlot.OnOff.desc"),
+        defaultSetting = config.mcmDefault.weaponSlot,
+        restartRequired = false,
+        variable = mwse.mcm.createTableVariable{ id = "weaponSlot", table = config.mcm },
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    category7:createSlider{
+        label = i18n("mcm.SloticonSize.label"),
+        description = i18n("mcm.SloticonSize.desc"),
+        defaultSetting = config.mcmDefault.SlotIconSize,
+        restartRequired = false,
+        min = 20,
+        max = 96,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{id = "SlotIconSize", table = config.mcm},
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    category7:createSlider{
+        label = i18n("mcm.icon.BgAlpha.label") .. " %s%%",
+        description = i18n("mcm.icon.BgAlpha.desc"),
+        defaultSetting = config.mcmDefault.iconBackgroundAlpha,
+        restartRequired = false,
+        min = 0,
+        max = 100,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{ id = "iconBackgroundAlpha", table = config.mcm },
+        callback = function()
+            mcm.updateIconBgAlpha()
+        end
+    }
+
+    weaponSlotPosDropdown = category7:createDropdown {
+        label = i18n("mcm.weaponSlot.Pos.label"),
+        description = i18n("mcm.weaponSlot.Pos.desc"),
+        defaultSetting = config.mcmDefault.weaponSlotPos,
+        options  = {
+            { label = i18n("mcm.weaponSlot.Pos.left"), value = "left" },
+            { label = i18n("mcm.weaponSlot.Pos.right"), value = "right" },
+        },
+        variable = mwse.mcm.createTableVariable { id = "weaponSlotPos", table = config.mcm },
+        callback = function()
+            mcm.updateSlotPosition()
+        end
+    }
+
+    weaponSlotAlignYDropdown = category7:createDropdown {
+        label = i18n("mcm.weaponSlot.AlignY.label"),
+        description = i18n("mcm.weaponSlot.AlignY.desc"),
+        defaultSetting = config.mcmDefault.weaponSlotAlignY,
+        options  = {
+            { label = i18n("mcm.weaponSlot.AlignY.top"), value = 0 },
+            { label = i18n("mcm.weaponSlot.AlignY.center"), value = 0.5 },
+            { label = i18n("mcm.weaponSlot.AlignY.bottom"), value = 1 },
+        },
+        variable = mwse.mcm.createTableVariable { id = "weaponSlotAlignY", table = config.mcm },
+        callback = function()
+            mcm.updateWeaponSlotAlign()
         end
     }
 

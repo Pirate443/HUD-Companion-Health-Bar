@@ -61,6 +61,11 @@ local this = {
     ["mcm.manualSettings.page.label"] = "Manual Settings",
     ["mcm.category1.label"] = "HUD Companion Health Bar appearance",
     ["mcm.category1.desc"] = "HUD Companion Health Bar appearance settings.",
+    ["mcm.HUD.BgAlpha.label"] = "HUD Companion Background Alpha:",
+    ["mcm.HUD.BgAlpha.desc"] = "This parameter determines the opacity of the Companion HUD background.\n\n\z
+    At 0, the HUD background is fully transparent.\n\z
+    At 100, the HUD background is fully opaque.",
+    ["mcm.category2.label"] = "Name and Compass",
     ["mcm.name.BgAlpha.label"] = "Nameplate Background Alpha:",
     ["mcm.name.BgAlpha.desc"] = "This parameter determines the opacity of the Nameplate background.\n\n\z
     At 0, the Nameplate background is fully transparent.\n\z
@@ -71,6 +76,7 @@ local this = {
     ["mcm.compass.BgAlpha.desc"] = "This parameter determines the opacity of the Сompass background.\n\n\z
     At 0, the Сompass background is fully transparent.\n\z
     At 100, the Сompass background is fully opaque.",
+    ["mcm.category3.label"] = "Health bar",
     ["mcm.HealthBar.Pos.label"] = "Health bar position",
     ["mcm.HealthBar.Pos.desc"] = "This parameter determines the position of the health bar in the HUD.",
     ["mcm.HealthBar.Pos.combined"] = "Combined block",
@@ -81,30 +87,33 @@ local this = {
     ["mcm.healthBarWidth.desc"] = "This parameter sets the width of the Health bar.",
     ["mcm.healthBarHeight.label"] = "Health Bar Height",
     ["mcm.healthBarHeight.desc"] = "This parameter sets the height of the Health bar.",
-    ["mcm.magickaBar.label"] = "Show Magicka bars",
-    ["mcm.magickaBar.desc"] = "Show Magicka bars.",
+    ["mcm.category4.label"] = "Magicka bar",
+    ["mcm.magickaBar.label"] = "Show Magicka bar",
+    ["mcm.magickaBar.desc"] = "Show Magicka bar.",
     ["mcm.showValuesMagicka.label"] = "Show Magicka values?",
     ["mcm.showValuesMagicka.desc"] = "This determines if current and maximum numbers of companion magicka will be shown inside the magicka bar.",
     ["mcm.magickaBarWidth.label"] = "Magicka Bar Width",
     ["mcm.magickaBarWidth.desc"] = "This parameter sets the width of the Magicka bar.",
     ["mcm.magickaBarHeight.label"] = "Magicka Bar Height",
     ["mcm.magickaBarHeight.desc"] = "This parameter sets the height of the Magicka bar.",
-    ["mcm.fatigueBar.label"] = "Show Fatigue bars",
-    ["mcm.fatigueBar.desc"] = "Show Fatigue bars.",
+    ["mcm.category5.label"] = "Fatigue bar",
+    ["mcm.fatigueBar.label"] = "Show Fatigue bar",
+    ["mcm.fatigueBar.desc"] = "Show Fatigue bar.",
     ["mcm.showValuesFatigue.label"] = "Show Fatigue values?",
     ["mcm.showValuesFatigue.desc"] = "This determines if current and maximum numbers of companion fatigue will be shown inside the fatigue bar.",
     ["mcm.fatigueBarWidth.label"] = "Fatigue Bar Width",
     ["mcm.fatigueBarWidth.desc"] = "This parameter sets the width of the Fatigue bar.",
     ["mcm.fatigueBarHeight.label"] = "Fatigue Bar Height",
     ["mcm.fatigueBarHeight.desc"] = "This parameter sets the height of the Fatigue bar.",
+    ["mcm.category6.label"] = "Bar Block",
     ["mcm.Bar.BgAlpha.label"] = "Bars Background Alpha:",
     ["mcm.Bar.BgAlpha.desc"] = "This parameter determines the opacity of the Bars background.\n\n\z
     At 0, the Bars background is fully transparent.\n\z
     At 100, the Bars background is fully opaque.",
-    ["mcm.HUD.BgAlpha.label"] = "HUD Companion Background Alpha:",
-    ["mcm.HUD.BgAlpha.desc"] = "This parameter determines the opacity of the Companion HUD background.\n\n\z
-    At 0, the HUD background is fully transparent.\n\z
-    At 100, the HUD background is fully opaque.",
+    ["mcm.barBlock.AlignY.label"] = "Bar Block alignment",
+    ["mcm.barBlock.AlignY.desc"] = "This parameter determines the alignment of the Bar Block relative to the health, magicka, and Fatigue bars.\n\z
+    The effect is noticeable when the combined height of the displayed bars differs from the height of the weapon slot.",
+    ["mcm.category6.label"] = "Weapon Slot",
     ["mcm.weaponSlot.OnOff.label"] = "Show Weapon Slot",
     ["mcm.weaponSlot.OnOff.desc"] = "Show Weapon Slot.",
     ["mcm.SloticonSize.label"] = "Icon size",
@@ -125,9 +134,6 @@ local this = {
     ["mcm.weaponSlot.AlignY.top"] = "Top",
     ["mcm.weaponSlot.AlignY.center"] = "Center",
     ["mcm.weaponSlot.AlignY.bottom"] = "Bottom",
-    ["mcm.barBlock.AlignY.label"] = "Bar Block alignment",
-    ["mcm.barBlock.AlignY.desc"] = "This parameter determines the alignment of the Bar Block relative to the health, magicka, and Fatigue bars.\n\z
-    The effect is noticeable when the combined height of the displayed bars differs from the height of the weapon slot.",
     ["mcm.barBlock.AlignY.top"] = "Top",
     ["mcm.barBlock.AlignY.center"] = "Center",
     ["mcm.barBlock.AlignY.bottom"] = "Bottom",
