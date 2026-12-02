@@ -46,7 +46,7 @@ local function calculateSizes()
     -- размеры слота (если слот выключен)
     local SlotWidth = 0
     local SlotHeight = 0
-    -- Ширина шкалы здоровья в режиме отдельного блока (если слот выключен)
+    -- Ширина шкалы здоровья в режиме separate (если слот выключен)
     local AltBarWidth = cf.healthBarWidth
     if cf.weaponSlot then
         -- размеры слота (если слот включен)
@@ -167,9 +167,10 @@ local function updateAllHealthBarValues()
             image2.visible = true
         end
         image.parent.visible = cf.weaponSlot
+
         local compass = companionBar.compass
         --update compass. Код обновления компаса взят из мода "Compass for Companion HealthBars MWSE" от Shanjaq.
-        if compass.sceneNode then
+        if cf.compassSlot and compass.sceneNode then
             local comp = companionBar.companionRef
             --if not comp then goto continue end
             --if not comp.sceneNode then goto continue end
@@ -228,8 +229,6 @@ local function createNewHealthBars(companions)
 		--labelMenu.minWidth = 200
 		labelMenu.autoWidth = true
 		labelMenu.autoHeight = true
-        --labelMenu.autoHeight = false
-        --labelMenu.height = 18
 		labelMenu.flowDirection = "left_to_right"
         -- отступ сверху, между компаньонами
         labelMenu.borderTop = 2
@@ -239,15 +238,12 @@ local function createNewHealthBars(companions)
         compassSlot.parent.width = 18 + cf.blockSpacing*2
         compassSlot.parent.height = 18 + cf.blockSpacing*2
         compassSlot.parent.borderAllSides = cf.blockSpacing
-        --compassSlot.parent.paddingAllSides = config.BorderSize
         compassSlot.alpha = cf.compassBgAlpha / 100
         compassSlot.width = 18
         compassSlot.height = 18
         compassSlot.absolutePosAlignY = 0.5
         compassSlot.absolutePosAlignX = 0.5
         --compassSlot.borderAllSides = cf.blockSpacing
-        --compassSlot.borderTop = 8
-        --compassSlot.borderLeft = 8
         local compass = compassSlot:createBlock():createImage({id = "CompanionCompass", path = "Textures\\compass.dds"})
         compass.parent.width = 9
         compass.parent.height = 9
@@ -256,7 +252,7 @@ local function createNewHealthBars(companions)
         compass.scaleMode = true
         compass.width = 9
         compass.height = 9
-compassSlot.parent.visible = cf.compassSlot
+        compassSlot.parent.visible = cf.compassSlot
 
         --создаем строку с именем компаньона
         local nameplate = labelMenu:createRect():createTextSelect{
@@ -266,15 +262,14 @@ compassSlot.parent.visible = cf.compassSlot
         --nameplate.parent.borderTop = 2
         nameplate.parent.autoWidth = true
         --nameplate.parent.autoHeight = true
-nameplate.parent.height = 18 + cf.blockSpacing*2
+        nameplate.parent.height = 18 + cf.blockSpacing*2
         nameplate.parent.alpha = cf.NameBackgroundAlpha / 100
-nameplate.parent.borderAllSides = cf.blockSpacing
---nameplate.parent.absolutePosAlignY = 1
---nameplate.autoWidth = true
---nameplate.autoHeight = true
-nameplate.absolutePosAlignY = 0.5
-nameplate.borderLeft = 2
-nameplate.borderRight = 2
+        nameplate.parent.borderAllSides = cf.blockSpacing
+        --nameplate.parent.absolutePosAlignY = 1
+        nameplate.absolutePosAlignY = 0.5
+        nameplate.borderLeft = 2
+        nameplate.borderRight = 2
+        -- выделить имя другим цветом при наведении курсора.
         nameplate.widget.idleActive = tes3ui.getPalette("normal_pressed_color")
         -- начать диалог с компаньоном при клике на его имя в списке.
         nameplate:registerAfter("mouseClick", function()
