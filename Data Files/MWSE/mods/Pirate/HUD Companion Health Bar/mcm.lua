@@ -325,6 +325,20 @@ local function registerMCM()
         end
     }
 
+    category1:createSlider{
+        label = i18n("mcm.сomp.Spacing.label"),
+        description = i18n("mcm.сomp.Spacing.desc"),
+        defaultSetting = config.mcmDefault.сompanionSpacing,
+        min = 0,
+        max = 7,
+        step = 1,
+        jump = 1,
+        variable = mwse.mcm.createTableVariable{id = "сompanionSpacing", table = config.mcm},
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
     local category2 = manualSettingsPage:createCategory{
     label = i18n("mcm.category2.label"),
     --description = i18n("mcm.category2.desc"),

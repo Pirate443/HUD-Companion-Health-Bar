@@ -65,6 +65,10 @@ local this = {
     ["mcm.HUD.BgAlpha.desc"] = "This parameter determines the opacity of the Companion HUD background.\n\n\z
     At 0, the HUD background is fully transparent.\n\z
     At 100, the HUD background is fully opaque.",
+    ["mcm.block.Spacing.label"] = "Block Spacing",
+    ["mcm.block.Spacing.desc"] = "This parameter determines the distance between block in the HUD Companion Health Bar.",
+    ["mcm.block.Spacing.label"] = "Spacing between companions HUD",
+    ["mcm.block.Spacing.desc"] = "This parameter determines the distance between companions HUD.",
     ["mcm.category2.label"] = "Name and Compass",
     ["mcm.name.BgAlpha.label"] = "Nameplate Background Alpha:",
     ["mcm.name.BgAlpha.desc"] = "This parameter determines the opacity of the Nameplate background.\n\n\z

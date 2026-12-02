@@ -12,6 +12,7 @@ config.mcmDefault = {
     pollRate = 1,
     enableEvents = true,
     selectedPreset = "Pirate v1 Compact",
+    сompanionSpacing = 2,
     NameBackgroundAlpha = 60,
     compassSlot = false,
     compassBgAlpha = 60,

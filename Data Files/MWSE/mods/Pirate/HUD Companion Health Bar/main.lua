@@ -248,7 +248,7 @@ local function createNewHealthBars(companions)
 		labelMenu.autoHeight = true
 		labelMenu.flowDirection = "left_to_right"
         -- отступ сверху, между компаньонами
-        labelMenu.borderTop = 2
+        labelMenu.borderTop = cf.сompanionSpacing
 
         --create compass
         local compassSlot = labelMenu:createThinBorder():createRect()
@@ -762,6 +762,9 @@ function mcm.updateHUDSize()
     local AltBarWidth = sizes.AltBarWidth
 
     for _, companionBar in pairs(companionHealthBars.healthBars) do
+        if companionBar.labelMenu then
+        companionBar.labelMenu.borderTop = cf.сompanionSpacing
+        end
         if companionBar.compassSlot then
             --companionBar.compassSlot.parent.borderAllSides = cf.blockSpacing
             companionBar.compassSlot.parent.borderLeft = cf.blockSpacing
