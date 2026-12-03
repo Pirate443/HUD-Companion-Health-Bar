@@ -8,12 +8,18 @@ local loadedPresets = {}
 -- Имена базовых пресетов, которые нельзя перезаписывать.
 local protectedPresets = {
     ["Mesafoo Classic"] = true,
-    --["Pirate v1 Full"] = true,
+    ["Mesafoo Compass"] = true,
+    ["Pirate v1 Full"] = true,
+    ["Pirate v1 Full - Compact"] = true,
     ["Pirate v1 Compact"] = true,
     ["Pirate v1 Small"] = true,
     ["Pirate v2 Full"] = true,
     ["Pirate v2 Compact"] = true,
+    ["Pirate v3 Full"] = true,
+    ["Pirate v3 Compact"] = true,
     ["Spammer21 Compact"] = true,
+    ["Spammer21 Compass"] = true,
+    ["Spammer21 Full"] = true,
 }
 
 function presets.isProtected(presetName)
@@ -81,7 +87,7 @@ end
 function presets.save(presetName)
     local data = {}
     local keys = {
-        "sephIntegration", "HUDPositionX", "HUDPositionY", "NameBackgroundAlpha", "compassSlot", "compassBgAlpha", "healthBarPos", "showValuesHealth", "healthBarWidth", "healthBarHeight", "magickaBar", "showValuesMagicka", "magickaBarWidth", "magickaBarHeight", "fatigueBar", "showValuesFatigue", "fatigueBarWidth", "fatigueBarHeight", "encumbBar", "showValuesEncumb", "encumbBarWidth", "encumbBarHeight", "BarBackgroundAlpha", "HUDBackgroundAlpha", "weaponSlot", "SlotIconSize", "iconBackgroundAlpha", "weaponSlotPos", "blockSpacing", "weaponSlotAlignY", "barBlockAlignY", "weaponBar", "weaponBarHeight"
+        "sephIntegration", "HUDPositionX", "HUDPositionY", "NameBackgroundAlpha", "сompanionSpacing", "compassSlot", "compassBgAlpha", "healthBarPos", "showValuesHealth", "healthBarWidth", "healthBarHeight", "magickaBar", "showValuesMagicka", "magickaBarWidth", "magickaBarHeight", "fatigueBar", "showValuesFatigue", "fatigueBarWidth", "fatigueBarHeight", "encumbBar", "showValuesEncumb", "encumbBarWidth", "encumbBarHeight", "BarBackgroundAlpha", "HUDBackgroundAlpha", "weaponSlot", "SlotIconSize", "iconBackgroundAlpha", "weaponSlotPos", "blockSpacing", "weaponSlotAlignY", "barBlockAlignY", "weaponBar", "weaponBarHeight"
     }
     for _, key in ipairs(keys) do
         data[key] = config.mcm[key]
