@@ -148,6 +148,10 @@ local this = {
     ["mcm.barBlock.AlignY.top"] = "Сверху",
     ["mcm.barBlock.AlignY.center"] = "По центру",
     ["mcm.barBlock.AlignY.bottom"] = "Снизу",
+    ["mcm.weaponBar.label"] = "Показать шкалу состояния оружия",
+    ["mcm.weaponBar.desc"] = "Этот параметр определяет, будет ли отображаться шкала состояния оружия компаньона.",
+    ["mcm.weaponBarHeight.label"] = "Высота шкалы состояния оружия",
+    ["mcm.weaponBarHeight.desc"] = "Этот параметр определяет высоту шкалы состояния оружия.",
     -- mcm debug
     ["mcm.debug.label"] = "Отладка",
     ["mcm.debug.desc"] = "Отладка.",

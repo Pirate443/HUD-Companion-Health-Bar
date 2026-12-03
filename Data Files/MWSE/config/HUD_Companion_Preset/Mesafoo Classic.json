@@ -22,7 +22,7 @@
   "encumbBar":false,
   "showValuesEncumb":false,
   "encumbBarWidth":60,
-  "encumbBarHeight":12,
+  "encumbBarHeight":8,
   "SlotIconSize":20,
   "healthBarHeight":20,
   "magickaBarHeight":20,
@@ -31,5 +31,7 @@
   "blockSpacing":2,
   "HUDBackgroundAlpha":60,
   "sephIntegration":true,
-  "weaponSlot":false
+  "weaponSlot":false,
+  "weaponBar":false,
+  "weaponBarHeight":8
 }

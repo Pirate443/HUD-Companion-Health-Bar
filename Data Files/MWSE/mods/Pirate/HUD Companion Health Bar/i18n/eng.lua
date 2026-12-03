@@ -139,8 +139,6 @@ local this = {
     ["mcm.weaponSlot.Pos.desc"] = "This parameter determines the position of the Weapon Slot.",
     ["mcm.weaponSlot.Pos.left"] = "Left",
     ["mcm.weaponSlot.Pos.right"] = "Right",
-    ["mcm.block.Spacing.label"] = "Block Spacing",
-    ["mcm.block.Spacing.desc"] = "This parameter determines the distance between block in the HUD Companion Health Bar.",
     ["mcm.weaponSlot.AlignY.label"] = "Weapon Slot alignment",
     ["mcm.weaponSlot.AlignY.desc"] = "This parameter determines the alignment of the weapon slot relative to the health, magicka, and Fatigue bars.\n\z
     The effect is noticeable when the combined height of the displayed bars differs from the height of the weapon slot.",
@@ -150,6 +148,10 @@ local this = {
     ["mcm.barBlock.AlignY.top"] = "Top",
     ["mcm.barBlock.AlignY.center"] = "Center",
     ["mcm.barBlock.AlignY.bottom"] = "Bottom",
+    ["mcm.weaponBar.label"] = "Show Weapon Сondition Bar",
+    ["mcm.weaponBar.desc"] = "Show Weapon Сondition Bar.",
+    ["mcm.weaponBarHeight.label"] = "Weapon Сondition Bar Height",
+    ["mcm.weaponBarHeight.desc"] = "This parameter sets the height of the Сondition Bar.",
     -- mcm debug
     ["mcm.debug.label"] = "Debugging",
     ["mcm.debug.desc"] = "Debugging.",

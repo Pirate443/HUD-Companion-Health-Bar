@@ -75,9 +75,9 @@ local function calculateSizes()
         blockSlotHeight = SlotHeight
         if cf.weaponBar then
             --weaponBarHeight = math.ceil(cf.SlotIconSize*3/16)
+            --weaponBarHeight = cf.weaponBarHeight
             -- Высота блока оружия (Слот оружия + шкала состояния оружия), если слот включен и шкала состояния оружия включена.
             blockSlotHeight = SlotHeight + cf.weaponBarHeight
-            --weaponBarHeight = cf.weaponBarHeight
         end
     end
     -- Высота общего блока, если слот включен. (Максимальная из Блока шкал и Блока оружия + отступ)
@@ -427,7 +427,6 @@ local function createNewHealthBars(companions)
         blockWeapon.height = blockSlotHeight
         blockWeapon.flowDirection = "top_to_bottom"
         blockWeapon.borderAllSides = cf.blockSpacing
-        --blockWeapon.absolutePosAlignY = cf.weaponSlotAlignY
 		local image = blockWeapon:createThinBorder():createRect({id = "CHB_SpaFork_images", color = {0,0,0}})
         image.parent.width = SlotWidth
         image.parent.height = SlotHeight
@@ -456,9 +455,9 @@ local function createNewHealthBars(companions)
         image2.absolutePosAlignX = 0.5
         image2.absolutePosAlignY = 0.5
         local weaponFillBar = blockWeapon:createRect():createFillBar{
-            --id = healthBarMenuID,
-            current = 0, --companionRef.mobile.health.current,
-            max = 100, --companionRef.mobile.health.base
+            --id = weaponFillBarID,
+            current = 0,
+            max = 100,
         }
         weaponFillBar.parent.width = SlotWidth
         weaponFillBar.parent.height = cf.weaponBarHeight

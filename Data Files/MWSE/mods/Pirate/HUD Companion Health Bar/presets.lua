@@ -81,7 +81,7 @@ end
 function presets.save(presetName)
     local data = {}
     local keys = {
-        "sephIntegration", "HUDPositionX", "HUDPositionY", "NameBackgroundAlpha", "compassSlot", "compassBgAlpha", "healthBarPos", "showValuesHealth", "healthBarWidth", "healthBarHeight", "magickaBar", "showValuesMagicka", "magickaBarWidth", "magickaBarHeight", "fatigueBar", "showValuesFatigue", "fatigueBarWidth", "fatigueBarHeight", "BarBackgroundAlpha", "HUDBackgroundAlpha", "weaponSlot", "SlotIconSize", "iconBackgroundAlpha", "weaponSlotPos", "blockSpacing", "weaponSlotAlignY", "barBlockAlignY"
+        "sephIntegration", "HUDPositionX", "HUDPositionY", "NameBackgroundAlpha", "compassSlot", "compassBgAlpha", "healthBarPos", "showValuesHealth", "healthBarWidth", "healthBarHeight", "magickaBar", "showValuesMagicka", "magickaBarWidth", "magickaBarHeight", "fatigueBar", "showValuesFatigue", "fatigueBarWidth", "fatigueBarHeight", "BarBackgroundAlpha", "HUDBackgroundAlpha", "weaponSlot", "SlotIconSize", "iconBackgroundAlpha", "weaponSlotPos", "blockSpacing", "weaponSlotAlignY", "barBlockAlignY", "weaponBar", "weaponBarHeight"
     }
     for _, key in ipairs(keys) do
         data[key] = config.mcm[key]

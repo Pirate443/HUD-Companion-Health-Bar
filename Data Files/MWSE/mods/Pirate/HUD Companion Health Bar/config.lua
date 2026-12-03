@@ -31,7 +31,7 @@ config.mcmDefault = {
     encumbBar = true,
     showValuesEncumb = false,
     encumbBarWidth = 60,
-    encumbBarHeight = 12,
+    encumbBarHeight = 8,
     BarBackgroundAlpha = 60,
     HUDBackgroundAlpha = 0,
     weaponSlot = true,
@@ -42,7 +42,7 @@ config.mcmDefault = {
     weaponSlotAlignY = 0.5, -- 0 = top, 0.5 = center, 1 = bottom
     barBlockAlignY = 0.5, -- 0 = top, 0.5 = center, 1 = bottom
     weaponBar = true,
-    weaponBarHeight = 30,
+    weaponBarHeight = 8,
     blackList = {}
     }
 config.mcm = mwse.loadConfig(config.configPath, config.mcmDefault)

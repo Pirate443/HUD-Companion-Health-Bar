@@ -726,6 +726,32 @@ local function registerMCM()
         end
     }
 
+    category7:createOnOffButton {
+        label = i18n("mcm.weaponBar.label"),
+        description = i18n("mcm.weaponBar.desc"),
+        defaultSetting = config.mcmDefault.weaponBar,
+        restartRequired = false,
+        variable = mwse.mcm.createTableVariable{ id = "weaponBar", table = config.mcm },
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
+    category7:createSlider{
+        label = i18n("mcm.weaponBarHeight.label"),
+        description = i18n("mcm.weaponBarHeight.desc"),
+        defaultSetting = config.mcmDefault.weaponBarHeight,
+        restartRequired = false,
+        min = 5,
+        max = 32,
+        step = 1,
+        jump = 10,
+        variable = mwse.mcm.createTableVariable{id = "weaponBarHeight", table = config.mcm},
+        callback = function()
+            mcm.updateHUDSize()
+        end
+    }
+
     local BlacklistPage = template:createExclusionsPage{
         label = i18n("mcm.CompanionBlacklist.label"),
         description = i18n("mcm.CompanionBlacklist.desc"),
