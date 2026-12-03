@@ -41,6 +41,8 @@ config.mcmDefault = {
     blockSpacing = 2,
     weaponSlotAlignY = 0.5, -- 0 = top, 0.5 = center, 1 = bottom
     barBlockAlignY = 0.5, -- 0 = top, 0.5 = center, 1 = bottom
+    weaponBar = true,
+    weaponBarHeight = 30,
     blackList = {}
     }
 config.mcm = mwse.loadConfig(config.configPath, config.mcmDefault)

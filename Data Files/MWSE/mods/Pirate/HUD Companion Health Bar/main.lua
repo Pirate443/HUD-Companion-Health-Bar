@@ -53,22 +53,35 @@ local function calculateSizes()
     if cf.magickaBar and cf.magickaBarHeight then BarHeight = BarHeight + cf.magickaBarHeight end
     if cf.fatigueBar and cf.fatigueBarHeight then BarHeight = BarHeight + cf.fatigueBarHeight end
     if cf.encumbBar and cf.encumbBarHeight then BarHeight = BarHeight + cf.encumbBarHeight end
-    -- Ширина общего блока (если слот выключен)
+
+    -- Ширина общего блока, если слот выключен.
     local blockWidth = BarWidth + cf.blockSpacing*2
-    -- размеры слота (если слот выключен)
+    -- размеры слота, если слот выключен.
     local SlotWidth = 0
     local SlotHeight = 0
-    -- Ширина шкалы здоровья в режиме separate (если слот выключен)
+    -- Высота блока оружия (Слот оружия + шкала состояния оружия), если слот выключен
+    local blockSlotHeight = 0
+    -- Ширина шкалы здоровья в режиме separate, если слот выключен.
     local AltBarWidth = cf.healthBarWidth
     if cf.weaponSlot then
-        -- размеры слота (если слот включен)
+        -- размеры слота, если слот включен.
         SlotWidth = cf.SlotIconSize + config.BorderSize * 2
         SlotHeight = cf.SlotIconSize + config.BorderSize * 2
-        -- Ширина общего блока (если слот включен)
+        -- Ширина общего блока, если слот включен.
         blockWidth = blockWidth + SlotWidth + cf.blockSpacing * 2
-        -- Ширина шкалы здоровья в режиме separate (если слот включен)
+        -- Ширина шкалы здоровья в режиме separate, если слот включен.
         AltBarWidth = cf.healthBarWidth + SlotWidth + cf.blockSpacing*2
+        -- Высота блока оружия (Слот оружия + шкала состояния оружия), если слот включен, а шкала состояния оружия выключена
+        blockSlotHeight = SlotHeight
+        if cf.weaponBar then
+            --weaponBarHeight = math.ceil(cf.SlotIconSize*3/16)
+            -- Высота блока оружия (Слот оружия + шкала состояния оружия), если слот включен и шкала состояния оружия включена.
+            blockSlotHeight = SlotHeight + cf.weaponBarHeight
+            --weaponBarHeight = cf.weaponBarHeight
+        end
     end
+    -- Высота общего блока, если слот включен. (Максимальная из Блока шкал и Блока оружия + отступ)
+    local blockHeight = math.max(BarHeight, blockSlotHeight) + cf.blockSpacing * 2
     return {
         compassSizes = compassSizes,
         compassVertices = compassVertices,
@@ -77,9 +90,11 @@ local function calculateSizes()
         BarWidth = BarWidth,
         BarHeight = BarHeight,
         blockWidth = blockWidth,
+        blockHeight = blockHeight,
         SlotWidth = SlotWidth,
         SlotHeight = SlotHeight,
         AltBarWidth = AltBarWidth,
+        blockSlotHeight = blockSlotHeight,
     }
 end
 
@@ -128,6 +143,7 @@ local function updateAllHealthBarValues()
 		local bar3Widget = companionBar.barMenu3.widget
         local bar4Widget = companionBar.barMenu4.widget
 		local image = companionBar.image
+        local weaponBarWidget = companionBar.weaponFillBar.widget
 		if not companionRef and not companionRef.mobile then return end
 		local npcHealth = companionRef and companionRef.mobile and companionRef.mobile.health
 		local npcMagicka = companionRef and companionRef.mobile and companionRef.mobile.magicka
@@ -160,34 +176,46 @@ local function updateAllHealthBarValues()
             image1.visible = true
             image2.contentPath = "Icons\\"..weapon.object.icon
             image2.visible = true
+            weaponBarWidget.current = weapon.itemData.condition
+            weaponBarWidget.max = weapon.object.maxCondition
         elseif weapon and weapon.object then
             image1.visible = false
             image2.contentPath = "Icons\\"..weapon.object.icon
             image2.visible = true
+            weaponBarWidget.current = weapon.itemData.condition
+            weaponBarWidget.max = weapon.object.maxCondition
         elseif magic1 and magic1.object then
             image1.contentPath = "Textures\\menu_icon_magic_mini.tga"
             image1.visible = true
             image2.contentPath = "Icons\\"..magic1.object.icon
             image2.visible = true
+            weaponBarWidget.current = 0
+            weaponBarWidget.max = 100
         elseif magic2 then
             image1.visible = false
             image2.contentPath = "Icons\\"..magic2.effects[1].object.bigIcon
             image2.visible = true
+            weaponBarWidget.current = 0
+            weaponBarWidget.max = 100
         elseif EquippedWeapon and EquippedWeapon.object and EquippedWeapon.object.enchantment then
             image1.contentPath = "Textures\\menu_icon_magic_mini.tga"
             image1.visible = true
             image2.contentPath = "Icons\\"..EquippedWeapon.object.icon
             image2.visible = true
+            weaponBarWidget.current = EquippedWeapon.itemData.condition
+            weaponBarWidget.max = EquippedWeapon.object.maxCondition
         elseif EquippedWeapon and EquippedWeapon.object then
             image1.visible = false
             image2.contentPath = "Icons\\"..EquippedWeapon.object.icon
             image2.visible = true
+            weaponBarWidget.current = EquippedWeapon.itemData.condition
+            weaponBarWidget.max = EquippedWeapon.object.maxCondition
         else
             image1.visible = false
             image2.contentPath = "Icons\\k\\Stealth_HandToHand.tga"
             image2.visible = true
         end
-        image.parent.visible = cf.weaponSlot
+        --image.parent.visible = cf.weaponSlot
 
         local compass = companionBar.compass
         --update compass. Код обновления компаса взят из мода "Compass for Companion HealthBars MWSE" от Shanjaq.
@@ -242,9 +270,11 @@ local function createNewHealthBars(companions)
     local BarWidth   = sizes.BarWidth
     local BarHeight  = sizes.BarHeight
     local blockWidth = sizes.blockWidth
+    local blockHeight = sizes.blockHeight
     local SlotWidth  = sizes.SlotWidth
     local SlotHeight = sizes.SlotHeight
     local AltBarWidth = sizes.AltBarWidth
+    local blockSlotHeight = sizes.blockSlotHeight
 	--Iterate through the list of companions that don't currently have a health bar
 	for i = #companions, 1, -1 do
 		local companionRef = companions[i]
@@ -327,7 +357,7 @@ local function createNewHealthBars(companions)
         healthBarMenuAlt.widget.showText = cf.showValuesHealth
 		local block = companionHealthBars.mainHealthBarMenu.menu:createBlock()
         block.width = blockWidth
-        block.height = math.max(BarHeight, SlotHeight) + cf.blockSpacing * 2
+        block.height = blockHeight
 		block.flowDirection = "left_to_right"
 		local block2 = block:createBlock()
         block2.width = BarWidth
@@ -392,11 +422,17 @@ local function createNewHealthBars(companions)
         encumbBarMenu.parent.visible = cf.encumbBar
 
         -- Weapon Slot
-		local image = block:createThinBorder():createRect({id = "CHB_SpaFork_images", color = {0,0,0}})
+        local blockWeapon = block:createBlock()
+        blockWeapon.width = SlotWidth
+        blockWeapon.height = blockSlotHeight
+        blockWeapon.flowDirection = "top_to_bottom"
+        blockWeapon.borderAllSides = cf.blockSpacing
+        --blockWeapon.absolutePosAlignY = cf.weaponSlotAlignY
+		local image = blockWeapon:createThinBorder():createRect({id = "CHB_SpaFork_images", color = {0,0,0}})
         image.parent.width = SlotWidth
         image.parent.height = SlotHeight
-        image.parent.borderAllSides = cf.blockSpacing
-        image.parent.absolutePosAlignY = cf.weaponSlotAlignY
+        --image.parent.borderAllSides = cf.blockSpacing
+        --image.parent.absolutePosAlignY = cf.weaponSlotAlignY
         image.parent.paddingAllSides = config.BorderSize
 		image.alpha = cf.iconBackgroundAlpha / 100
         image.scaleMode = true
@@ -419,6 +455,18 @@ local function createNewHealthBars(companions)
         image2.height = cf.SlotIconSize
         image2.absolutePosAlignX = 0.5
         image2.absolutePosAlignY = 0.5
+        local weaponFillBar = blockWeapon:createRect():createFillBar{
+            --id = healthBarMenuID,
+            current = 0, --companionRef.mobile.health.current,
+            max = 100, --companionRef.mobile.health.base
+        }
+        weaponFillBar.parent.width = SlotWidth
+        weaponFillBar.parent.height = cf.weaponBarHeight
+        weaponFillBar.parent.alpha = cf.iconBackgroundAlpha / 100
+        weaponFillBar.width = SlotWidth
+        weaponFillBar.height = cf.weaponBarHeight
+        weaponFillBar.widget.showText = false
+        weaponFillBar.widget.fillColor = tes3ui.getPalette("weapon_fill_color")
 		local weapon = companionRef.mobile.readiedWeapon
 		local magic1 = companionRef.mobile.currentEnchantedItem
 		local magic2 = companionRef.mobile.currentSpell
@@ -428,36 +476,50 @@ local function createNewHealthBars(companions)
             image1.visible = true
             image2.contentPath = "Icons\\"..weapon.object.icon
             image2.visible = true
+            weaponFillBar.widget.current = weapon.itemData.condition
+            weaponFillBar.widget.max = weapon.object.maxCondition
         elseif weapon and weapon.object then
             image1.visible = false
             image2.contentPath = "Icons\\"..weapon.object.icon
             image2.visible = true
+            weaponFillBar.widget.current = weapon.itemData.condition
+            weaponFillBar.widget.max = weapon.object.maxCondition
         elseif magic1 and magic1.object then
             image1.contentPath = "Textures\\menu_icon_magic_mini.tga"
             image1.visible = true
             image2.contentPath = "Icons\\"..magic1.object.icon
             image2.visible = true
+            weaponFillBar.widget.current = 0
+            weaponFillBar.widget.max = 100
         elseif magic2 then
             image1.visible = false
             image2.contentPath = "Icons\\"..magic2.effects[1].object.bigIcon
             image2.visible = true
+            weaponFillBar.widget.current = 0
+            weaponFillBar.widget.max = 100
         elseif EquippedWeapon and EquippedWeapon.object and EquippedWeapon.object.enchantment then
             image1.contentPath = "Textures\\menu_icon_magic_mini.tga"
             image1.visible = true
             image2.contentPath = "Icons\\"..EquippedWeapon.object.icon
             image2.visible = true
+            weaponFillBar.widget.current = EquippedWeapon.itemData.condition
+            weaponFillBar.widget.max = EquippedWeapon.object.maxCondition
         elseif EquippedWeapon and EquippedWeapon.object then
             image1.visible = false
             image2.contentPath = "Icons\\"..EquippedWeapon.object.icon
             image2.visible = true
+            weaponFillBar.widget.current = EquippedWeapon.itemData.condition
+            weaponFillBar.widget.max = EquippedWeapon.object.maxCondition
         else
             image1.visible = false
             image2.contentPath = "Icons\\k\\Stealth_HandToHand.tga"
             image2.visible = true
         end
-        image.parent.visible = cf.weaponSlot
+        --image.parent.visible = cf.weaponSlot
+        blockWeapon.visible = cf.weaponSlot
+        weaponFillBar.parent.visible = cf.weaponBar
         if cf.weaponSlot and cf.weaponSlotPos == "left" then
-            block:reorderChildren(0, image.parent, 1)
+            block:reorderChildren(0, blockWeapon, 1)
         end
 		companionHealthBars.healthBars[companionRef] = {
 			companionRef = companionRef,
@@ -478,6 +540,8 @@ local function createNewHealthBars(companions)
             compassSlot = compassSlot,
             compass = compass,
             barMenu4 = encumbBarMenu,
+            blockWeapon = blockWeapon,
+            weaponFillBar = weaponFillBar,
 		}
 	end
 end
@@ -749,9 +813,9 @@ function mcm.updateSlotPosition()
         if companionBar.block then
             if cf.weaponSlot then
                 if cf.weaponSlotPos == "left" then
-                    companionBar.block:reorderChildren(0, companionBar.image.parent, 1)
+                    companionBar.block:reorderChildren(0, companionBar.blockWeapon, 1)
                 elseif cf.weaponSlotPos == "right" then
-                companionBar.block:reorderChildren(2, companionBar.image.parent, 1)
+                companionBar.block:reorderChildren(2, companionBar.blockWeapon, 1)
                 end
             end
         end
@@ -761,8 +825,8 @@ end
 function mcm.updateWeaponSlotAlign()
     if not companionHealthBars.healthBars then return end
     for _, companionBar in pairs(companionHealthBars.healthBars) do
-        if companionBar.image then
-            companionBar.image.parent.absolutePosAlignY = cf.weaponSlotAlignY --0.5
+        if companionBar.blockWeapon then
+            companionBar.blockWeapon.absolutePosAlignY = cf.weaponSlotAlignY --0.5
         end
     end
 end
@@ -784,9 +848,11 @@ function mcm.updateHUDSize()
     local BarWidth   = sizes.BarWidth
     local BarHeight  = sizes.BarHeight
     local blockWidth = sizes.blockWidth
+    local blockHeight = sizes.blockHeight
     local SlotWidth  = sizes.SlotWidth
     local SlotHeight = sizes.SlotHeight
     local AltBarWidth = sizes.AltBarWidth
+    local blockSlotHeight = sizes.blockSlotHeight
 
     for _, companionBar in pairs(companionHealthBars.healthBars) do
         if companionBar.labelMenu then
@@ -813,7 +879,7 @@ function mcm.updateHUDSize()
         end
         if companionBar.block then
         companionBar.block.width = blockWidth
-        companionBar.block.height = math.max(BarHeight, SlotHeight) + cf.blockSpacing * 2
+        companionBar.block.height = blockHeight
         end
         if companionBar.block2 then
             companionBar.block2.width = BarWidth
@@ -848,13 +914,26 @@ function mcm.updateHUDSize()
             companionBar.barMenu4.height = cf.encumbBarHeight
             companionBar.barMenu4.parent.visible = cf.encumbBar
         end
+        if companionBar.blockWeapon then
+            companionBar.blockWeapon.width = SlotWidth
+            companionBar.blockWeapon.height = blockSlotHeight
+            companionBar.blockWeapon.visible = cf.weaponSlot
+            companionBar.blockWeapon.borderAllSides = cf.blockSpacing
+        end
+        if companionBar.weaponFillBar then
+            companionBar.weaponFillBar.parent.width = SlotWidth
+            companionBar.weaponFillBar.parent.height = cf.weaponBarHeight
+            companionBar.weaponFillBar.width = SlotWidth
+            companionBar.weaponFillBar.height = cf.weaponBarHeight
+            companionBar.weaponFillBar.parent.visible = cf.weaponBar
+        end
         if companionBar.image then
             companionBar.image.width = cf.SlotIconSize
             companionBar.image.height = cf.SlotIconSize
             companionBar.image.parent.width = SlotWidth
             companionBar.image.parent.height = SlotHeight
-            companionBar.image.parent.visible = cf.weaponSlot
-            companionBar.image.parent.borderAllSides = cf.blockSpacing
+            --companionBar.image.parent.visible = cf.weaponSlot
+            --companionBar.image.parent.borderAllSides = cf.blockSpacing
         end
         if companionBar.image1 then
             companionBar.image1.width = cf.SlotIconSize
