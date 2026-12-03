@@ -782,6 +782,9 @@ function mcm.updateIconBgAlpha()
         if companionBar.image then
             companionBar.image.alpha = cf.iconBackgroundAlpha / 100
         end
+        if companionBar.weaponFillBar then
+            companionBar.weaponFillBar.parent.alpha = cf.iconBackgroundAlpha / 100
+        end
     end
 end
 
