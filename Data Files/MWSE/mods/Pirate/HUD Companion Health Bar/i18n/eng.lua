@@ -58,7 +58,7 @@ local this = {
     ["mcm.presets.delete.no"] = "No",
     ["mcm.presets.delete.msg"] = "Preset deleted:",
     -- mcm HUD Manual Settings
-    ["mcm.manualSettings.page.label"] = "Manual Settings",
+    ["mcm.detailed.page.label"] = "Detailed Settings",
     ["mcm.category1.label"] = "HUD Companion Health Bar appearance",
     ["mcm.category1.desc"] = "HUD Companion Health Bar appearance settings.",
     ["mcm.HUD.BgAlpha.label"] = "HUD Companion Background Alpha:",

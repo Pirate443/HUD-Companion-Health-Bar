@@ -58,7 +58,7 @@ local this = {
     ["mcm.presets.delete.no"] = "Нет",
     ["mcm.presets.delete.msg"] = "Удален файл предустановки:",
     -- mcm HUD Manual Settings
-    ["mcm.manualSettings.page.label"] = "Ручные настройки",
+    ["mcm.detailed.page.label"] = "Детальные настройки",
     ["mcm.category1.label"] = "Внешний вид интерфейса компаньонов",
     ["mcm.category1.desc"] = "Настройки внешнего вида интерфейса компаньонов.",
     ["mcm.HUD.BgAlpha.label"] = "Непрозрачность фона интерфейса компаньонов:",

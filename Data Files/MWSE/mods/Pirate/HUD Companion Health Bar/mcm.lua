@@ -289,9 +289,9 @@ local function registerMCM()
         end
     }
 
-    local manualSettingsPage = template:createSideBarPage { label = i18n("mcm.manualSettings.page.label"), showReset = true, showDefaultSetting = true }
+    local detailedPage = template:createSideBarPage { label = i18n("mcm.detailed.page.label"), showReset = true, showDefaultSetting = true }
 
-    local category1 = manualSettingsPage:createCategory{
+    local category1 = detailedPage:createCategory{
     label = i18n("mcm.category1.label"),
     description = i18n("mcm.category1.desc"),
     }
@@ -339,7 +339,7 @@ local function registerMCM()
         end
     }
 
-    local category2 = manualSettingsPage:createCategory{
+    local category2 = detailedPage:createCategory{
     label = i18n("mcm.category2.label"),
     --description = i18n("mcm.category2.desc"),
     }
@@ -385,7 +385,7 @@ local function registerMCM()
         end
     }
 
-    local category3 = manualSettingsPage:createCategory{
+    local category3 = detailedPage:createCategory{
     label = i18n("mcm.category3.label"),
     --description = i18n("mcm.category3.desc"),
     }
@@ -445,7 +445,7 @@ local function registerMCM()
         end
     }
 
-    local category4 = manualSettingsPage:createCategory{
+    local category4 = detailedPage:createCategory{
     label = i18n("mcm.category4.label"),
     --description = i18n("mcm.category4.desc"),
     }
@@ -502,7 +502,7 @@ local function registerMCM()
         end
     }
 
-    local category5 = manualSettingsPage:createCategory{
+    local category5 = detailedPage:createCategory{
     label = i18n("mcm.category5.label"),
     --description = i18n("mcm.category5.desc"),
     }
@@ -559,7 +559,7 @@ local function registerMCM()
         end
     }
 
-    local categoryEncumb = manualSettingsPage:createCategory{
+    local categoryEncumb = detailedPage:createCategory{
     label = i18n("mcm.categoryEncumb.label"),
     --description = i18n("mcm.categoryEncumb.desc"),
     }
@@ -616,7 +616,7 @@ local function registerMCM()
         end
     }
 
-    local category6 = manualSettingsPage:createCategory{
+    local category6 = detailedPage:createCategory{
     label = i18n("mcm.category6.label"),
     --description = i18n("mcm.category6.desc"),
     }
@@ -651,7 +651,7 @@ local function registerMCM()
         end
     }
 
-    local category7 = manualSettingsPage:createCategory{
+    local category7 = detailedPage:createCategory{
     label = i18n("mcm.category7.label"),
     --description = i18n("mcm.category7.desc"),
     }
