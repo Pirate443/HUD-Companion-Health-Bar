@@ -67,19 +67,19 @@ local this = {
     At 100, the HUD background is fully opaque.",
     ["mcm.block.Spacing.label"] = "Block Spacing",
     ["mcm.block.Spacing.desc"] = "This parameter determines the distance between block in the HUD Companion Health Bar.",
-    ["mcm.block.Spacing.label"] = "Spacing between companions HUD",
-    ["mcm.block.Spacing.desc"] = "This parameter determines the distance between companions HUD.",
+    ["mcm.comp.Spacing.label"] = "Spacing between companions HUD",
+    ["mcm.comp.Spacing.desc"] = "This parameter determines the distance between companions HUD.",
     ["mcm.category2.label"] = "Name and Compass",
     ["mcm.name.BgAlpha.label"] = "Nameplate Background Alpha:",
     ["mcm.name.BgAlpha.desc"] = "This parameter determines the opacity of the Nameplate background.\n\n\z
     At 0, the Nameplate background is fully transparent.\n\z
     At 100, the Nameplate background is fully opaque.",
-    ["mcm.compass.OnOff.label"] = "Show Сompass",
+    ["mcm.compass.OnOff.label"] = "Show Compass",
     ["mcm.compass.OnOff.desc"] = "This setting enables the display of a compass that indicates the direction in which each companion is located.",
-    ["mcm.compass.BgAlpha.label"] = "Сompass Background Alpha:",
-    ["mcm.compass.BgAlpha.desc"] = "This parameter determines the opacity of the Сompass background.\n\n\z
-    At 0, the Сompass background is fully transparent.\n\z
-    At 100, the Сompass background is fully opaque.",
+    ["mcm.compass.BgAlpha.label"] = "Compass Background Alpha:",
+    ["mcm.compass.BgAlpha.desc"] = "This parameter determines the opacity of the Compass background.\n\n\z
+    At 0, the Compass background is fully transparent.\n\z
+    At 100, the Compass background is fully opaque.",
     ["mcm.category3.label"] = "Health bar",
     ["mcm.HealthBar.Pos.label"] = "Health bar position",
     ["mcm.HealthBar.Pos.desc"] = "This parameter determines the position of the health bar in the HUD.",
@@ -126,7 +126,7 @@ local this = {
     ["mcm.barBlock.AlignY.label"] = "Bar Block alignment",
     ["mcm.barBlock.AlignY.desc"] = "This parameter determines the alignment of the Bar Block relative to the health, magicka, and Fatigue bars.\n\z
     The effect is noticeable when the combined height of the displayed bars differs from the height of the weapon slot.",
-    ["mcm.category6.label"] = "Weapon Slot",
+    ["mcm.category7.label"] = "Weapon Slot",
     ["mcm.weaponSlot.OnOff.label"] = "Show Weapon Slot",
     ["mcm.weaponSlot.OnOff.desc"] = "Show Weapon Slot.",
     ["mcm.SloticonSize.label"] = "Icon size",
@@ -148,10 +148,10 @@ local this = {
     ["mcm.barBlock.AlignY.top"] = "Top",
     ["mcm.barBlock.AlignY.center"] = "Center",
     ["mcm.barBlock.AlignY.bottom"] = "Bottom",
-    ["mcm.weaponBar.label"] = "Show Weapon Сondition Bar",
-    ["mcm.weaponBar.desc"] = "Show Weapon Сondition Bar.",
-    ["mcm.weaponBarHeight.label"] = "Weapon Сondition Bar Height",
-    ["mcm.weaponBarHeight.desc"] = "This parameter sets the height of the Сondition Bar.",
+    ["mcm.weaponBar.label"] = "Show Weapon Condition Bar",
+    ["mcm.weaponBar.desc"] = "Show Weapon Condition Bar.",
+    ["mcm.weaponBarHeight.label"] = "Weapon Condition Bar Height",
+    ["mcm.weaponBarHeight.desc"] = "This parameter sets the height of the Condition Bar.",
     -- mcm debug
     ["mcm.debug.label"] = "Debugging",
     ["mcm.debug.desc"] = "Debugging.",

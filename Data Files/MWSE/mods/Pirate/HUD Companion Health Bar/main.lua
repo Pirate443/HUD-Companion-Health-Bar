@@ -286,7 +286,7 @@ local function createNewHealthBars(companions)
 		labelMenu.autoHeight = true
 		labelMenu.flowDirection = "left_to_right"
         -- отступ сверху, между компаньонами
-        labelMenu.borderTop = cf.сompanionSpacing
+        labelMenu.borderTop = cf.companionSpacing
 
         --create compass
         local compassSlot = labelMenu:createThinBorder():createRect()
@@ -762,7 +762,7 @@ function mcm.updateNameplateBgAlpha()
     end
 end
 
-function mcm.updateСompassBgAlpha()
+function mcm.updateCompassBgAlpha()
     if not companionHealthBars.healthBars then return end
     for _, companionBar in pairs(companionHealthBars.healthBars) do
         companionBar.compassSlot.alpha = cf.compassBgAlpha / 100
@@ -858,7 +858,7 @@ function mcm.updateHUDSize()
 
     for _, companionBar in pairs(companionHealthBars.healthBars) do
         if companionBar.labelMenu then
-        companionBar.labelMenu.borderTop = cf.сompanionSpacing
+        companionBar.labelMenu.borderTop = cf.companionSpacing
         end
         if companionBar.compassSlot then
             --companionBar.compassSlot.parent.borderAllSides = cf.blockSpacing
@@ -972,7 +972,7 @@ function mcm.updateOptions()
     mcm.updatePosition()
     mcm.updateBarBgAlpha()
     mcm.updateNameplateBgAlpha()
-    mcm.updateСompassBgAlpha()
+    mcm.updateCompassBgAlpha()
     mcm.updateBgAlpha()
     mcm.updateIconBgAlpha()
     mcm.updateShowValues()

@@ -87,7 +87,7 @@ end
 function presets.save(presetName)
     local data = {}
     local keys = {
-        "sephIntegration", "HUDPositionX", "HUDPositionY", "NameBackgroundAlpha", "сompanionSpacing", "compassSlot", "compassBgAlpha", "healthBarPos", "showValuesHealth", "healthBarWidth", "healthBarHeight", "magickaBar", "showValuesMagicka", "magickaBarWidth", "magickaBarHeight", "fatigueBar", "showValuesFatigue", "fatigueBarWidth", "fatigueBarHeight", "encumbBar", "showValuesEncumb", "encumbBarWidth", "encumbBarHeight", "BarBackgroundAlpha", "HUDBackgroundAlpha", "weaponSlot", "SlotIconSize", "iconBackgroundAlpha", "weaponSlotPos", "blockSpacing", "weaponSlotAlignY", "barBlockAlignY", "weaponBar", "weaponBarHeight"
+        "sephIntegration", "HUDPositionX", "HUDPositionY", "NameBackgroundAlpha", "companionSpacing", "compassSlot", "compassBgAlpha", "healthBarPos", "showValuesHealth", "healthBarWidth", "healthBarHeight", "magickaBar", "showValuesMagicka", "magickaBarWidth", "magickaBarHeight", "fatigueBar", "showValuesFatigue", "fatigueBarWidth", "fatigueBarHeight", "encumbBar", "showValuesEncumb", "encumbBarWidth", "encumbBarHeight", "BarBackgroundAlpha", "HUDBackgroundAlpha", "weaponSlot", "SlotIconSize", "iconBackgroundAlpha", "weaponSlotPos", "blockSpacing", "weaponSlotAlignY", "barBlockAlignY", "weaponBar", "weaponBarHeight"
     }
     for _, key in ipairs(keys) do
         data[key] = config.mcm[key]

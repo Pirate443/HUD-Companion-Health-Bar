@@ -172,7 +172,7 @@ local function registerMCM()
             mcm.updatePosition()
             mcm.updateBarBgAlpha()
             mcm.updateNameplateBgAlpha()
-            mcm.updateСompassBgAlpha()
+            mcm.updateCompassBgAlpha()
             mcm.updateBgAlpha()
             mcm.updateIconBgAlpha()
             mcm.updateShowValues()
@@ -326,14 +326,14 @@ local function registerMCM()
     }
 
     category1:createSlider{
-        label = i18n("mcm.сomp.Spacing.label"),
-        description = i18n("mcm.сomp.Spacing.desc"),
-        defaultSetting = config.mcmDefault.сompanionSpacing,
+        label = i18n("mcm.comp.Spacing.label"),
+        description = i18n("mcm.comp.Spacing.desc"),
+        defaultSetting = config.mcmDefault.companionSpacing,
         min = 0,
         max = 7,
         step = 1,
         jump = 1,
-        variable = mwse.mcm.createTableVariable{id = "сompanionSpacing", table = config.mcm},
+        variable = mwse.mcm.createTableVariable{id = "companionSpacing", table = config.mcm},
         callback = function()
             mcm.updateHUDSize()
         end
@@ -381,7 +381,7 @@ local function registerMCM()
         jump = 10,
         variable = mwse.mcm.createTableVariable{ id = "compassBgAlpha", table = config.mcm },
         callback = function()
-            mcm.updateСompassBgAlpha()
+            mcm.updateCompassBgAlpha()
         end
     }
 
