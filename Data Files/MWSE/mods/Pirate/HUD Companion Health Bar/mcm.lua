@@ -150,6 +150,7 @@ local function registerMCM()
     }
 
     local presetsPage = template:createSideBarPage { label = i18n("mcm.presets.page.label"), showReset = true, showDefaultSetting = true }
+    addSideBar(presetsPage)
 
     local presetsCategory = presetsPage:createCategory{
         label = i18n("mcm.presets.cat.label"),
@@ -290,6 +291,7 @@ local function registerMCM()
     }
 
     local detailedPage = template:createSideBarPage { label = i18n("mcm.detailed.page.label"), showReset = true, showDefaultSetting = true }
+    addSideBar(detailedPage)
 
     local category1 = detailedPage:createCategory{
     label = i18n("mcm.category1.label"),
