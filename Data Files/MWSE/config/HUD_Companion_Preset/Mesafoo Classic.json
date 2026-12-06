@@ -30,7 +30,6 @@
   "iconBackgroundAlpha":60,
   "blockSpacing":2,
   "HUDBackgroundAlpha":60,
-  "sephIntegration":true,
   "weaponSlot":false,
   "weaponBar":false,
   "weaponBarHeight":8

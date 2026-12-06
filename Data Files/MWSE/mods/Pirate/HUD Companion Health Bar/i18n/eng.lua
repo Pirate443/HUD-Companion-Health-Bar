@@ -25,6 +25,9 @@ local this = {
     ["mcm.HUD.PosX.desc"] = "This parameter determines the horizontal position of the HUD Companion Health Bar on the screen.",
     ["mcm.HUD.PosY.label"] = "HUD vertical position:",
     ["mcm.HUD.PosY.desc"] = "This parameter determines the vertical position of the HUD Companion Health bar on the screen.",
+    ["mcm.drag.YesNo.label"] = "Use mouse drag-and-drop?",
+    ["mcm.drag.YesNo.desc"] = "This option enables the ability to adjust the positioning of companion HUD by dragging them with the mouse.\n\n\z
+    Dragging the HUD with the mouse conflicts with the feature that allows you to start a conversation with a companion by clicking on their name within the HUD. If mouse-dragging is enabled, initiating a conversation via a click will be unavailable.\nAfter enabling\\disabling this option, you need to restart the game!",
     ["mcm.UpdateHealthBars.label"] = "Health bar update",
     ["mcm.UpdateHealthBars.desc"] = "Companion Health bar update settings.",
     ["mcm.UpdateInterval.label"] = "Seconds between updates:",

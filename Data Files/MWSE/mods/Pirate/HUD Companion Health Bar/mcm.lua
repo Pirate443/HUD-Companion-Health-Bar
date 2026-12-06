@@ -112,6 +112,14 @@ local function registerMCM()
         end
     }
 
+    displayHUDCompanion:createYesNoButton {
+        label = i18n("mcm.drag.YesNo.label"),
+        description = i18n("mcm.drag.YesNo.desc"),
+        defaultSetting = config.mcmDefault.mouseDragging,
+        restartRequired = true,
+        variable = mwse.mcm.createTableVariable{ id = "mouseDragging", table = config.mcm }
+    }
+
     local UpdateHealthBars = generalPage:createCategory{
     label = i18n("mcm.UpdateHealthBars.label"),
     description = i18n("mcm.UpdateHealthBars.desc"),

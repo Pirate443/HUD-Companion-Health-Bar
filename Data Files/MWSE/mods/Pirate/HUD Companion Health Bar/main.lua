@@ -329,10 +329,14 @@ local function createNewHealthBars(companions)
         nameplate.borderRight = 2
         -- выделить имя другим цветом при наведении курсора.
         nameplate.widget.idleActive = tes3ui.getPalette("normal_pressed_color")
-        -- начать диалог с компаньоном при клике на его имя в списке.
-        nameplate:registerAfter("mouseClick", function()
-            tes3.runLegacyScript({ reference = companionRef, command = "ForceGreeting" })
-        end)
+
+        -- если выключено перетаскивание HUD мышью
+        if not cf.mouseDragging then
+            -- начать диалог с компаньоном при клике на его имя в списке.
+            nameplate:registerAfter("mouseClick", function()
+                tes3.runLegacyScript({ reference = companionRef, command = "ForceGreeting" })
+            end)
+        end
 
 		--Create a bar with the companion's current/max health
 		local healthBarMenuID = tes3ui.registerID("CompanionHealthBars:"..companionRef.id..".bar")
@@ -598,7 +602,7 @@ local function createParentMenu()
             menuElement.alpha = cf.HUDBackgroundAlpha / 100
 			--Add some padding so it overlaps the bars a bit
 			menuElement.paddingAllSides = 4
-            if not (seph and cf.sephIntegration) then
+            if cf.mouseDragging and not (seph and cf.sephIntegration) then
 			    --Register for the events needed to allow repositioning the menu
 			    --Enable mouse capture in case cursor moves off menu while dragging
 			    menuElement:registerAfter("mouseDown", function()

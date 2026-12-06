@@ -9,6 +9,7 @@ config.mcmDefault = {
     sephIntegration = true,
     HUDPositionX = 0,
     HUDPositionY = 0,
+    mouseDragging = false,
     pollRate = 1,
     enableEvents = true,
     selectedPreset = "Pirate v1 Compact",
