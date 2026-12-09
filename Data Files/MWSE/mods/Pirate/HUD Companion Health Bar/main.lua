@@ -330,13 +330,10 @@ local function createNewHealthBars(companions)
         -- выделить имя другим цветом при наведении курсора.
         nameplate.widget.idleActive = tes3ui.getPalette("normal_pressed_color")
 
-        -- если выключено перетаскивание HUD мышью
-        if not cf.mouseDragging then
-            -- начать диалог с компаньоном при клике на его имя в списке.
-            nameplate:registerAfter("mouseClick", function()
-                tes3.runLegacyScript({ reference = companionRef, command = "ForceGreeting" })
+        -- начать диалог с компаньоном при клике на его имя в списке.
+        nameplate:registerAfter(cf.mouseDragging and "mouseDown" or "mouseClick", function()
+            tes3.runLegacyScript({ reference = companionRef, command = "ForceGreeting" })
             end)
-        end
 
 		--Create a bar with the companion's current/max health
 		local healthBarMenuID = tes3ui.registerID("CompanionHealthBars:"..companionRef.id..".bar")
