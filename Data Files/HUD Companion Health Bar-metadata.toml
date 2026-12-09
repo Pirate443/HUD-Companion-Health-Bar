@@ -4,13 +4,13 @@ description = "This mod adds a companion health bar interface. This mod is an en
 homepage = "https://www.nexusmods.com/morrowind/mods/60242"
 repository = "https://github.com/Pirate443/HUD-Companion-Health-Bar"
 authors = [ "Pirate", ]
-version = "1.3.1"
+version = "1.3.2"
 
 [dependencies]
 assets = ["MWSE\\mods\\Pirate\\HUD Companion Health Bar",]
 
 [dependencies.mwse]
-buildnumber = 4622
+buildnumber = 5431
 
 [tools.mwse]
 lua-mod = "Pirate.HUD Companion Health Bar"
