@@ -992,7 +992,7 @@ local function tooltips()
 	for _, companionBar in pairs(companionHealthBars.healthBars) do
 		local companionRef = companionBar.companionRef
 		local image = companionBar.image
-		if not companionRef or not companionRef.mobile then return end
+		if not companionRef or not companionRef:isValid() or not companionRef.mobile then return end
 		local weapon = companionRef.mobile.readiedWeapon
 		local magic1 = companionRef.mobile.currentEnchantedItem
 		local magic2 = companionRef.mobile.currentSpell
